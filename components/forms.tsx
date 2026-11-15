@@ -166,7 +166,7 @@ export function EnquiryForm({ kind }: { kind: Kind }) {
               checked={createTrial}
               onChange={(event) => setCreateTrial(event.target.checked)}
             />
-            <span>Create a 14-day free trial account to experience Birrung. No credit card required.</span>
+            <span>Start my 14-day free trial. No credit card required.</span>
           </label>
         ) : null}
         <div className="form-actions">
