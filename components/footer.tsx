@@ -18,7 +18,7 @@ export function Footer() {
               <li><a href={`mailto:${email}`}>{email}</a></li>
               {/* <li><a href={phoneHref}>{phoneDisplay}</a></li> */}
               <li>
-                New location Coming Soon
+                {/* New location Coming Soon */}
                 {/* <br />
                 Silicon Valley, CA */}
               </li>

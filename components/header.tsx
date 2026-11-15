@@ -108,8 +108,8 @@ export function Header() {
             ),
           )}
           <div className="nav-mobile-cta">
-            <OpenButton className="btn btn-gold" modal="trial">
-              Free Demo
+            <OpenButton className="btn btn-gold" modal="demo">
+              Claim free demo
             </OpenButton>
             <a className="btn btn-line" href="https://birrung.com.au/login" target="_blank" rel="noopener noreferrer">
               Log in
@@ -117,8 +117,8 @@ export function Header() {
           </div>
         </nav>
         <div className="header-cta">
-          <OpenButton className="btn btn-gold" modal="trial">
-            Free Demo
+          <OpenButton className="btn btn-gold" modal="demo">
+            Claim free demo
           </OpenButton>
           <a className="btn btn-line" href="https://birrung.com.au/login" target="_blank" rel="noopener noreferrer">
             Log in

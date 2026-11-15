@@ -10,6 +10,49 @@ const UploadSources = dynamic(() => import("@/components/upload-sources").then((
 export function SolutionRest() {
   return (
     <div className="bento bento-rest">
+      <article className="tile tile-central">
+        <div>
+          <h3>Centralised management</h3>
+          <p>Monitor all your screens from a single dashboard. All at your fingertips.</p>
+        </div>
+        <div>
+          <div className="dash-top">
+            <strong>Network</strong>
+            <span className="live">
+              <i /> 7 online · 1 offline
+            </span>
+          </div>
+          <ul className="net-board">
+            {screens.map((screen) => {
+              const linked = isSolutionShown(screen.slug);
+              return (
+                <li key={screen.name} className={screen.online ? "is-on" : "is-off"}>
+                  {linked ? (
+                    <a className="net-hit" href={screen.href}>
+                      {screen.name}
+                    </a>
+                  ) : (
+                    <span className="net-hit is-static">{screen.name}</span>
+                  )}
+                  <span className="net-face" aria-hidden="true">
+                    <b />
+                    <b />
+                    <b />
+                  </span>
+                  <span className="net-copy">
+                    <em>{screen.name}</em>
+                    <small>{screen.playing}</small>
+                  </span>
+                  <span className="net-state">
+                    <i />
+                    {screen.online ? "Online" : "Offline"}
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </article>
       <article className="tile tile-schedule">
         <ul className="slots" aria-hidden="true">
           <li>
@@ -28,49 +71,6 @@ export function SolutionRest() {
         <div>
           <h3>Schedule or day part</h3>
           <p>Schedule content the way you wish to publish. Automatically change from breakfast, lunch, and dinner without lifting a finger.</p>
-        </div>
-      </article>
-      <article className="tile tile-central">
-        <div>
-          <h3>Centralised management</h3>
-          <p>Monitor all your screens from a single dashboard. All at your fingertips.</p>
-        </div>
-        <div>
-          <div className="dash-top">
-            <strong>Network</strong>
-            <span className="live">
-              <i /> 7 online · 1 offline
-            </span>
-          </div>
-          <ul className="net-board">
-            {screens.map((screen) => {
-              const linked = isSolutionShown(screen.slug);
-              return (
-              <li key={screen.name} className={screen.online ? "is-on" : "is-off"}>
-                {linked ? (
-                  <a className="net-hit" href={screen.href}>
-                    {screen.name}
-                  </a>
-                ) : (
-                  <span className="net-hit is-static">{screen.name}</span>
-                )}
-                <span className="net-face" aria-hidden="true">
-                  <b />
-                  <b />
-                  <b />
-                </span>
-                <span className="net-copy">
-                  <em>{screen.name}</em>
-                  <small>{screen.playing}</small>
-                </span>
-                <span className="net-state">
-                  <i />
-                  {screen.online ? "Online" : "Offline"}
-                </span>
-              </li>
-              );
-            })}
-          </ul>
         </div>
       </article>
     </div>

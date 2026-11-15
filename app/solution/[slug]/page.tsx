@@ -91,18 +91,16 @@ function Copy({ text, className }: { text: string; className?: string }) {
 function FeatureBlock({
   feature,
   flip,
-  tight,
 }: {
   feature: Industry["features"][number];
   flip?: boolean;
-  tight?: boolean;
 }) {
   const slides = feature.images?.length
     ? feature.images
     : [{ image: feature.image, alt: feature.alt }];
 
   return (
-    <Reveal as="section" className="section" style={tight ? { paddingTop: 0 } : undefined}>
+    <Reveal as="section" className="section">
       <div className={flip ? "wrap sol-split is-flip" : "wrap sol-split"}>
         {slides.length > 1 ? (
           <FeatureCarousel slides={slides} />
@@ -126,7 +124,7 @@ function FeatureBlock({
           <h2 className="block-title">{feature.title}</h2>
           <Copy text={feature.text} className="lede" />
           {feature.button ? (
-            <OpenButton className="btn btn-gold" modal="trial">
+            <OpenButton className="btn btn-gold" modal="demo">
               {feature.button}
             </OpenButton>
           ) : null}
@@ -152,8 +150,8 @@ function HowItWorks() {
         <StepShow steps={steps} />
         <div className="after-steps">
           <p>14-day free trial. No credit card required.</p>
-          <OpenButton className="btn btn-gold" modal="trial">
-            Sign In Now to Create Account
+          <OpenButton className="btn btn-gold" modal="demo">
+            Claim free demo
           </OpenButton>
         </div>
       </div>
@@ -187,7 +185,7 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
   if (!industry || !isSolutionShown(slug)) notFound();
 
   return (
-    <main id="content">
+    <main id="content" className="solution-page">
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -216,20 +214,9 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
             <h1 className={industry.title.length > 80 ? "is-long" : undefined}>{industry.title}</h1>
             <Copy text={industry.lede} className="hero-copy" />
             <div className="hero-actions">
-              <OpenButton className="btn btn-gold" modal="trial">
-                {industry.heroPrimary}
+              <OpenButton className="btn btn-gold" modal="demo">
+                Claim free demo
               </OpenButton>
-              {industry.heroSecondary ? (
-                industry.heroSecondary.toLowerCase().includes("demo") ? (
-                  <OpenButton className="btn btn-line" modal="demo">
-                    {industry.heroSecondary}
-                  </OpenButton>
-                ) : (
-                  <Link className="btn btn-line" href="/#contact">
-                    {industry.heroSecondary}
-                  </Link>
-                )
-              ) : null}
             </div>
           </div>
           <SolutionStage industry={industry} />
@@ -286,13 +273,22 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
           <div className="wrap">
             <article className="sol-offline-card">
               <div className="sol-offline-visual">
-                <PeaceScene />
+                <div className="sol-offline-frame">
+                  <PeaceScene variant="tall" />
+                  <span className="sol-offline-badge">
+                    <i /> Still playing
+                  </span>
+                </div>
               </div>
               <div className="sol-offline-copy">
                 <p className="eyebrow">
                   <i /> Offline ready
                 </p>
-                <h2 className="block-title">{industry.offline.title}</h2>
+                <h2 className="block-title sol-offline-title">
+                  {industry.offline.title.split("\n").map((line) => (
+                    <span key={line}>{line}</span>
+                  ))}
+                </h2>
                 <p className="lede">{industry.offline.lede}</p>
                 <Copy text={industry.offline.text} className="lede" />
                 <p className="peace-note">*{industry.offline.note}</p>
@@ -313,11 +309,11 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
       {industry.features
         .filter((feature) => !feature.beforeStats)
         .map((feature, index) => (
-          <FeatureBlock key={feature.title} feature={feature} flip={index % 2 === 1} tight={index > 0} />
+          <FeatureBlock key={feature.title} feature={feature} flip={index % 2 === 1} />
         ))}
 
       {industry.templates ? (
-        <Reveal as="section" className="section" style={{ paddingTop: 0 }}>
+        <Reveal as="section" className="section">
           <div className="wrap">
             <div className="section-head">
               <div>
@@ -354,41 +350,6 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
         </div>
       </Reveal>
 
-      <Reveal as="section" className="section sol-faq-section">
-        <div className="wrap sol-close">
-          <div>
-            <div className="section-head">
-              <div>
-                <h2>Frequently Asked Questions</h2>
-              </div>
-            </div>
-            <div className="sol-faq">
-              {industry.faqs.map(([question, answer]) => (
-                <details key={question}>
-                  <summary>
-                    <span className="faq-q">
-                      <span>{question}</span>
-                      <span className="faq-hold">Open for the answer</span>
-                    </span>
-                  </summary>
-                  <p>{answer}</p>
-                </details>
-              ))}
-            </div>
-          </div>
-          <aside className="sol-cta on-night">
-            <p className="eyebrow">
-              <i /> Free Demo
-            </p>
-            <h2 className="block-title">{industry.ctaTitle}</h2>
-            <p className="lede">{industry.ctaText}</p>
-            <OpenButton className="btn btn-gold" modal="trial">
-              {industry.ctaButton}
-            </OpenButton>
-          </aside>
-        </div>
-      </Reveal>
-
       <Reveal as="section" className="section" id="pricing">
         <div className="wrap">
           <div className="section-head">
@@ -414,8 +375,8 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
                   </li>
                 ))}
               </ul>
-              <OpenButton className="btn btn-gold" modal="trial">
-                Free Demo
+              <OpenButton className="btn btn-gold" modal="demo">
+                Claim free demo
               </OpenButton>
             </article>
             <article className="plan plan-ent">
@@ -429,14 +390,14 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
                 ))}
               </ul>
               <OpenButton className="btn btn-gold" modal="demo">
-                Free Demo
+                Claim free demo
               </OpenButton>
             </article>
           </div>
         </div>
       </Reveal>
 
-      <Reveal as="section" className="section" id="contact" style={{ paddingTop: 0 }}>
+      <Reveal as="section" className="section" id="contact">
         <div className="wrap contact-grid">
           <div className="contact-panel">
             <p className="eyebrow">
@@ -450,11 +411,11 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
                 <a href={`mailto:${email}`}>{email}</a>
               </div>
               <div>
-                <span>Contact</span>
-                {phoneDisplay ? <a href={phoneHref}>{phoneDisplay}</a> : <span>{address}</span>}
+                {/* <span>Contact</span> */}
+                {/* {phoneDisplay ? <a href={phoneHref}>{phoneDisplay}</a> : <span>{address}</span>} */}
               </div>
             </div>
-            {phoneDisplay ? <p className="address">{address}</p> : null}
+            {/* {phoneDisplay ? <p className="address">{address}</p> : null} */}
           </div>
           <div className="form-card">
             <EnquiryForm kind="contact" />

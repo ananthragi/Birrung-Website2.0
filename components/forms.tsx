@@ -20,7 +20,7 @@ const copy: Record<
   },
   demo: {
     subject: "Birrung demo request",
-    submit: "Reserve my slot",
+    submit: "Submit",
     button: "btn btn-gold",
     title: "Demo request submitted.",
     body: "Thanks. We will confirm a time shortly.",
@@ -28,7 +28,7 @@ const copy: Record<
   },
   trial: {
     subject: "Birrung trial request",
-    submit: "Activate my trial",
+    submit: "Submit",
     button: "btn btn-gold",
     title: "Free trial request submitted.",
     body: "Thanks. We will help you get started shortly.",
@@ -73,6 +73,7 @@ export function EnquiryForm({ kind }: { kind: Kind }) {
   const [successMessage, setSuccessMessage] = useState("");
   const [formError, setFormError] = useState("");
   const [pending, setPending] = useState(false);
+  const [createTrial, setCreateTrial] = useState(true);
   const text = copy[kind];
 
   if (sent) {
@@ -96,30 +97,35 @@ export function EnquiryForm({ kind }: { kind: Kind }) {
     const nextErrors: Record<string, string> = {};
     const fields = Array.from(form.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>("input, select, textarea"));
     for (const field of fields) {
-      if (field.name === "company_website") continue;
+      if (field.name === "company_website" || field.type === "checkbox") continue;
       const error = messageFor(field);
       if (!error) continue;
       nextErrors[field.name] = error;
     }
     setErrors(nextErrors);
     setFormError("");
-    const firstInvalid = fields.find((field) => field.name !== "company_website" && nextErrors[field.name]);
+    const firstInvalid = fields.find((field) => field.name !== "company_website" && field.type !== "checkbox" && nextErrors[field.name]);
     if (firstInvalid) {
       firstInvalid.focus();
       return;
     }
 
     const data = new FormData(form);
+    const requestType = kind === "demo" ? (createTrial ? "trail" : "free_demo") : undefined;
     setPending(true);
     try {
-      const result = await submitLead(kind, {
-        Name: String(data.get("Name") ?? "").trim(),
-        Email: String(data.get("Email") ?? "").trim(),
-        Phone: String(data.get("Phone") ?? "").trim(),
-        Company: String(data.get("Company") ?? "").trim(),
-        State: String(data.get("State") ?? "").trim(),
-        Message: String(data.get("Message") ?? "").trim(),
-      });
+      const result = await submitLead(
+        kind,
+        {
+          Name: String(data.get("Name") ?? "").trim(),
+          Email: String(data.get("Email") ?? "").trim(),
+          Phone: String(data.get("Phone") ?? "").trim(),
+          Company: String(data.get("Company") ?? "").trim(),
+          State: String(data.get("State") ?? "").trim(),
+          Message: String(data.get("Message") ?? "").trim(),
+        },
+        requestType,
+      );
       setSuccessMessage(result.message || text.title);
       setSent(true);
     } catch (error) {
@@ -150,10 +156,24 @@ export function EnquiryForm({ kind }: { kind: Kind }) {
         </label>
       </div>
       {formError ? <p className="form-error">{formError}</p> : null}
-      <div className="form-actions">
-        <button className={text.button} type="submit" disabled={pending}>
-          {pending ? text.sending : text.submit}
-        </button>
+      <div className={kind === "demo" ? "form-foot" : "form-actions"}>
+        {kind === "demo" ? (
+          <label className="form-opt" htmlFor="demo-create-trial">
+            <input
+              id="demo-create-trial"
+              name="create_trial"
+              type="checkbox"
+              checked={createTrial}
+              onChange={(event) => setCreateTrial(event.target.checked)}
+            />
+            <span>Create a 14-day free trial account to experience Birrung. No credit card required.</span>
+          </label>
+        ) : null}
+        <div className="form-actions">
+          <button className={text.button} type="submit" disabled={pending}>
+            {pending ? text.sending : text.submit}
+          </button>
+        </div>
       </div>
     </form>
   );
@@ -164,17 +184,26 @@ function Field({
   name,
   label,
   error,
+  required,
   children,
 }: {
   id: string;
   name: string;
   label: string;
   error?: string;
+  required?: boolean;
   children: React.ReactNode;
 }) {
   return (
     <div className={error ? "field is-error" : "field"}>
-      <label htmlFor={id}>{label}</label>
+      <label htmlFor={id}>
+        {label}
+        {required ? (
+          <span className="req" aria-hidden="true">
+            *
+          </span>
+        ) : null}
+      </label>
       {children}
       <p className="err" id={`${id}-err`}>
         {error ?? ""}
@@ -187,18 +216,18 @@ function ContactFields({ errors, clear }: { errors: Record<string, string>; clea
   return (
     <>
       <div className="form-row two">
-        <Field id="contact-name" name="Name" label="Name" error={errors.Name}>
+        <Field id="contact-name" name="Name" label="Name" required error={errors.Name}>
           <input id="contact-name" name="Name" type="text" autoComplete="name" required aria-invalid={Boolean(errors.Name)} aria-describedby="contact-name-err" onInput={() => clear("Name")} />
         </Field>
-        <Field id="contact-email" name="Email" label="Email" error={errors.Email}>
+        <Field id="contact-email" name="Email" label="Email" required error={errors.Email}>
           <input id="contact-email" name="Email" type="email" autoComplete="email" required aria-invalid={Boolean(errors.Email)} aria-describedby="contact-email-err" onInput={() => clear("Email")} />
         </Field>
       </div>
       <div className="form-row two">
-        <Field id="contact-phone" name="Phone" label="Phone" error={errors.Phone}>
+        <Field id="contact-phone" name="Phone" label="Phone" required error={errors.Phone}>
           <input id="contact-phone" name="Phone" type="tel" autoComplete="tel" required aria-invalid={Boolean(errors.Phone)} aria-describedby="contact-phone-err" onInput={() => clear("Phone")} />
         </Field>
-        <Field id="contact-state" name="State" label="State" error={errors.State}>
+        <Field id="contact-state" name="State" label="State" required error={errors.State}>
           <select id="contact-state" name="State" required defaultValue="" aria-invalid={Boolean(errors.State)} aria-describedby="contact-state-err" onChange={() => clear("State")}>
             <option value="" disabled>
               Select a state
@@ -212,7 +241,7 @@ function ContactFields({ errors, clear }: { errors: Record<string, string>; clea
       <Field id="contact-company" name="Company" label="Company" error={errors.Company}>
         <input id="contact-company" name="Company" type="text" autoComplete="organization" aria-invalid={Boolean(errors.Company)} aria-describedby="contact-company-err" onInput={() => clear("Company")} />
       </Field>
-      <Field id="contact-message" name="Message" label="Message" error={errors.Message}>
+      <Field id="contact-message" name="Message" label="Message" required error={errors.Message}>
         <textarea id="contact-message" name="Message" required aria-invalid={Boolean(errors.Message)} aria-describedby="contact-message-err" onInput={() => clear("Message")} />
       </Field>
     </>
@@ -222,32 +251,36 @@ function ContactFields({ errors, clear }: { errors: Record<string, string>; clea
 function LeadFields({ kind, errors, clear }: { kind: "demo" | "trial"; errors: Record<string, string>; clear: (name: string) => void }) {
   const prefix = kind;
   return (
-    <>
-      <Field id={`${prefix}-name`} name="Name" label="Name" error={errors.Name}>
-        <input id={`${prefix}-name`} name="Name" type="text" autoComplete="name" required aria-invalid={Boolean(errors.Name)} onInput={() => clear("Name")} />
-      </Field>
-      <Field id={`${prefix}-email`} name="Email" label="Email" error={errors.Email}>
-        <input id={`${prefix}-email`} name="Email" type="email" autoComplete="email" required aria-invalid={Boolean(errors.Email)} onInput={() => clear("Email")} />
-      </Field>
-      <Field id={`${prefix}-phone`} name="Phone" label="Phone" error={errors.Phone}>
-        <input id={`${prefix}-phone`} name="Phone" type="tel" autoComplete="tel" required aria-invalid={Boolean(errors.Phone)} onInput={() => clear("Phone")} />
-      </Field>
-      <Field id={`${prefix}-company`} name="Company" label="Company" error={errors.Company}>
-        <input id={`${prefix}-company`} name="Company" type="text" autoComplete="organization" required aria-invalid={Boolean(errors.Company)} onInput={() => clear("Company")} />
-      </Field>
-      <Field id={`${prefix}-state`} name="State" label="State" error={errors.State}>
-        <select id={`${prefix}-state`} name="State" required defaultValue="" aria-invalid={Boolean(errors.State)} aria-describedby={`${prefix}-state-err`} onChange={() => clear("State")}>
-          <option value="" disabled>
-            Select a state
-          </option>
-          {states.map((state) => (
-            <option key={state}>{state}</option>
-          ))}
-        </select>
-      </Field>
-      <Field id={`${prefix}-message`} name="Message" label="Message" error={errors.Message}>
-        <textarea id={`${prefix}-message`} name="Message" required aria-invalid={Boolean(errors.Message)} aria-describedby={`${prefix}-message-err`} onInput={() => clear("Message")} />
-      </Field>
-    </>
+    <div className="lead-fields">
+      <div className="lead-grid">
+        <Field id={`${prefix}-name`} name="Name" label="Name" required error={errors.Name}>
+          <input id={`${prefix}-name`} name="Name" type="text" autoComplete="name" required aria-invalid={Boolean(errors.Name)} onInput={() => clear("Name")} />
+        </Field>
+        <Field id={`${prefix}-email`} name="Email" label="Email" required error={errors.Email}>
+          <input id={`${prefix}-email`} name="Email" type="email" autoComplete="email" required aria-invalid={Boolean(errors.Email)} onInput={() => clear("Email")} />
+        </Field>
+        <Field id={`${prefix}-phone`} name="Phone" label="Phone" required error={errors.Phone}>
+          <input id={`${prefix}-phone`} name="Phone" type="tel" autoComplete="tel" required aria-invalid={Boolean(errors.Phone)} onInput={() => clear("Phone")} />
+        </Field>
+        <Field id={`${prefix}-company`} name="Company" label="Company" required error={errors.Company}>
+          <input id={`${prefix}-company`} name="Company" type="text" autoComplete="organization" required aria-invalid={Boolean(errors.Company)} onInput={() => clear("Company")} />
+        </Field>
+      </div>
+      <div className="form-row lead-stack">
+        <Field id={`${prefix}-state`} name="State" label="State" required error={errors.State}>
+          <select id={`${prefix}-state`} name="State" required defaultValue="" aria-invalid={Boolean(errors.State)} aria-describedby={`${prefix}-state-err`} onChange={() => clear("State")}>
+            <option value="" disabled>
+              Select a state
+            </option>
+            {states.map((state) => (
+              <option key={state}>{state}</option>
+            ))}
+          </select>
+        </Field>
+        <Field id={`${prefix}-message`} name="Message" label="Message" required error={errors.Message}>
+          <textarea id={`${prefix}-message`} name="Message" required rows={2} aria-invalid={Boolean(errors.Message)} aria-describedby={`${prefix}-message-err`} onInput={() => clear("Message")} />
+        </Field>
+      </div>
+    </div>
   );
 }

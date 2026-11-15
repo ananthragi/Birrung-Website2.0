@@ -1442,6 +1442,12 @@ a.venue-card:focus-visible {
   margin-bottom: 0.15rem;
 }
 
+.field label .req {
+  margin-left: 0.15em;
+  color: var(--clay);
+  letter-spacing: 0;
+}
+
 .field input,
 .field select,
 .field textarea {
@@ -1503,6 +1509,26 @@ a.venue-card:focus-visible {
 .field.is-error input,
 .field.is-error select,
 .field.is-error textarea { border-bottom-color: var(--clay); }
+
+.form-opt {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  margin: 0.15rem 0 0.85rem;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.form-opt input {
+  width: 1.05rem;
+  height: 1.05rem;
+  margin-top: 0.15rem;
+  flex: none;
+  accent-color: var(--gold);
+  cursor: pointer;
+}
 
 .hp {
   position: absolute;
@@ -1674,47 +1700,198 @@ a.venue-card:focus-visible {
   inset: 0;
   z-index: 80;
   display: grid;
-  place-items: end center;
+  place-items: center;
   padding: 0.75rem;
   background: rgba(14, 23, 20, 0.64);
 }
 
 .modal-panel {
-  width: min(560px, 100%);
+  width: min(620px, 100%);
   max-height: min(92dvh, 820px);
   overflow: auto;
   overscroll-behavior: contain;
-  background: var(--ivory);
+  background:
+    linear-gradient(180deg, rgba(245, 134, 52, 0.08), transparent 7.5rem),
+    var(--ivory);
   color: var(--ink);
-  border-radius: 18px 18px 12px 12px;
-  padding: 1.2rem 1.1rem 1.2rem;
+  border-radius: 20px;
+  border: 1px solid rgba(28, 20, 18, 0.08);
+  box-shadow: 0 28px 60px rgba(14, 17, 15, 0.28);
+  padding: 1.15rem 1.25rem 1.1rem;
   position: relative;
+}
+
+.modal-panel::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 1.25rem;
+  right: 1.25rem;
+  height: 3px;
+  border-radius: 0 0 999px 999px;
+  background: linear-gradient(90deg, var(--gold), #ffb06a 55%, transparent);
 }
 
 .modal-panel.wide { width: min(680px, 100%); }
 
-.modal-panel h2 {
-  margin: 0 2rem 0 0;
-  font-family: var(--serif);
-  font-weight: 500;
-  font-size: clamp(1.8rem, 4vw, 2.3rem);
-  letter-spacing: -0.03em;
-  line-height: 1.1;
+.modal-head {
+  margin: 0 2rem 0.85rem 0;
 }
 
-.modal-panel .modal-lede { color: var(--muted); margin: 0.55rem 0 1rem; }
+.modal-head .eyebrow {
+  margin-bottom: 0.35rem;
+}
+
+.modal-panel h2 {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(1.55rem, 3.2vw, 1.9rem);
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+}
+
+.modal-panel .modal-lede {
+  color: var(--muted);
+  margin: 0.4rem 0 0;
+  font-size: 0.92rem;
+  line-height: 1.4;
+  max-width: 38ch;
+}
+
+.modal-panel .lead-fields {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.modal-panel .lead-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem 1.1rem;
+  align-items: start;
+}
+
+.modal-panel .lead-grid > .field {
+  width: 100%;
+}
+
+.modal-panel .lead-fields .form-row {
+  gap: 0.65rem 1.1rem;
+  margin: 0;
+}
+
+.modal-panel .lead-fields .form-row.two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+}
+
+.modal-panel .lead-fields .form-row.lead-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.modal-panel .field {
+  padding-bottom: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+  width: 100%;
+}
+
+.modal-panel .field.is-error {
+  padding-bottom: 0;
+}
+
+.modal-panel .field input,
+.modal-panel .field select,
+.modal-panel .field textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.45rem 0;
+  font-size: 0.95rem;
+  min-height: 2.35rem;
+}
+
+.modal-panel .field input:-webkit-autofill,
+.modal-panel .field input:-webkit-autofill:hover,
+.modal-panel .field input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--ink);
+  -webkit-box-shadow: 0 0 0 1000px var(--ivory) inset;
+  transition: background-color 9999s ease-in-out 0s;
+}
+
+.modal-panel .field textarea {
+  min-height: 2.35rem;
+  max-height: 5rem;
+  resize: vertical;
+  line-height: 1.35;
+}
+
+.modal-panel .field .err {
+  position: static;
+  min-height: 0;
+  margin: 0;
+  font-size: 0.72rem;
+  line-height: 1.25;
+}
+
+.modal-panel .field .err:empty {
+  display: none;
+}
+
+.modal-panel .form-foot {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.85rem;
+  margin-top: 0.85rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid rgba(28, 20, 18, 0.08);
+}
+
+.modal-panel .form-opt {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.4;
+  gap: 0.55rem;
+  max-width: none;
+  width: 100%;
+}
+
+.modal-panel .form-actions {
+  margin-top: 0;
+  justify-content: flex-start;
+  width: 100%;
+}
+
+.modal-panel .form-actions .btn {
+  min-width: 8.5rem;
+}
+
+@media (max-width: 419px) {
+  .modal-panel .lead-fields .form-row.two {
+    grid-template-columns: 1fr;
+  }
+}
 
 .modal-x {
   position: absolute;
-  top: 0.7rem;
-  right: 0.7rem;
-  width: 44px;
-  height: 44px;
+  top: 0.65rem;
+  right: 0.65rem;
+  width: 40px;
+  height: 40px;
   border: 0;
-  border-radius: 8px;
-  background: transparent;
-  font-size: 1.4rem;
+  border-radius: 10px;
+  background: rgba(28, 20, 18, 0.04);
+  font-size: 1.3rem;
   line-height: 1;
+  transition: background 0.2s ease;
+}
+
+.modal-x:hover {
+  background: rgba(28, 20, 18, 0.08);
 }
 
 .prose h2 {
@@ -1783,7 +1960,7 @@ a.venue-card:focus-visible {
   .form-row.two { grid-template-columns: 1fr 1fr; }
   .footer-grid { grid-template-columns: 1.3fr 1fr 1fr 1fr; }
   .modal { place-items: center; padding: 1.25rem; }
-  .modal-panel { border-radius: 18px; padding: 1.5rem 1.4rem 1.35rem; }
+  .modal-panel { border-radius: 18px; padding: 1.25rem 1.35rem 1.15rem; }
   .metric-list { grid-template-columns: 1fr 1fr; }
   .plans { grid-template-columns: 1fr 1fr; align-items: stretch; }
 }

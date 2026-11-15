@@ -89,8 +89,8 @@ export const industries: Industry[] = [
     eyebrow: "RETAIL",
     title: "Retail",
     lede: "Retail is a fast moving environment. Prices are subject to change with little/no prior notice. Promotions can last only a week and new stock arrives sooner than expected. Old posters will be irrelevant, printed signage cannot keep pace. It costs money to design, print and ship. Also reliant on busy staff to put it up correctly. The head office may not have full visibility of what each store is actually showing. This can lead to out of date prices, missed promotions and a brand that looks different from one shop to the next. \n\n Birrung solves this issue. You can control every screen in every store from one dashboard, using either a laptop or a smart device. A simple price change or new campaign can be live everywhere in minutes. Set promotions to start and end automatically, tailor content for each store and see what is playing where at a glance. No printing. No waiting. Deliver the right message to your customers at the right time.",
-    heroPrimary: "Get Started",
-    heroSecondary: "Request for Demo",
+    heroPrimary: "Get started",
+    heroSecondary: "Request a demo",
     useHardwareSection: true,
     image: retailStore,
     alt: "Premium clothing boutique with wall-mounted digital campaign screens",
@@ -156,7 +156,7 @@ export const industries: Industry[] = [
       {
         tag: "WINDOW BASED SIGNAGE",
         title: "Your Storefront, Reimagined and can speak something",
-        text: "Your shop front is the first thing your customers will see, so make sure they can't resist stopping by! Birrung allows you to create vibrant selling points using your shop windows, wall displays and in-store displays. With bright visuals, videos and animations you'll be able to really grab people's attention and entice them in to take a look at your latest offers. \n\n Updating is quick and easy. Login anytime to update your screen(s) and change your display in minutes. Create a new display for your weekend sale, highlight new stock by your entrance or add extra offers in your tills. You're in control of every customer viewing your product(s).",
+        text: "Your shop front is the first thing your customers will see, so make sure they can't resist stopping by! Birrung allows you to create vibrant selling points using your shop windows, wall displays and in-store displays. With bright visuals, videos and animations you'll be able to really grab people's attention and entice them in to take a look at your latest offers. \n\n Updating is quick and easy. Log in anytime to update your screen(s) and change your display in minutes. Create a new display for your weekend sale, highlight new stock by your entrance or add extra offers in your tills. You're in control of every customer viewing your product(s).",
         image: retailWindow,
         alt: "Luxury boutique window with a tall digital sale display facing the street",
         beforeStats: true,
@@ -186,7 +186,7 @@ export const industries: Industry[] = [
       ["Can we broadcast content from social media platforms?", "At this stage we support Youtube integration. We are working to introduce other social platforms soon"],
       ["Can the content be scheduled as per time windows?", "Absolutely. You can schedule content to run at specific times, days, or even for specific seasons."],
     ],
-    ctaTitle: "Get Started with Birrung",
+    ctaTitle: "Get started with Birrung",
     ctaText: "Amaze your customers today.",
     ctaButton: "Start for free",
   },
@@ -274,7 +274,7 @@ export const industries: Industry[] = [
       { value: 29, text: "Increase in average order value when using digital menu boards over static ones." },
     ],
     offline: {
-      title: "No Internet? No Problem!! Lets go Offline",
+      title: "No Internet?\nNo Problem.\nLet's go Offline",
       lede: "We understand certain retail venues who share common internet, food trucks or temporary pop up counters love to have digital signage but getting reliable internet connection can be a challenge. This is the most common issue we hear from customers even today. Birrung solves exactly the same issue.",
       text: "**Birrung works offline.** Load your menu before you leave, plug the screen on site and you are ready. Next day or next event, your menu comes with you when you power on. That's peace of mind. You can play videos, animated content, whatever you feel like that will attract your customers. It's that simple. Load your menu before you leave, plug in a screen on site, and you're ready. When you move to the next market or festival, your menu comes with you.",
       note: "Offline playback is subject to compatible screens or media players. Please talk to our team if you need further clarifications.",
@@ -286,7 +286,7 @@ export const industries: Industry[] = [
         text: "Nobody ever acted impulsively on purchasing something they could not see. That is why \"Eye Level is Buy Level\" has remained the golden rule of retail and hospitality for all eternity. If it is in their sights, then they will purchase it. If it is out of sight, then they won’t.\n\nWhether you are pitching your deal of the day, encouraging your customers to make the value combo decision, or making a desperate effort to sell off the last twelve portions of yesterday's special before they become today's headache, Birrung has got you sorted. Customize your displays dynamically, load an amazing still image or enticing video onto your display system, and see how sales increase magically without any printers or last-minute USB drives.",
         image: lunch,
         alt: "Wooden-framed digital menu board promoting a burger combo in a restaurant",
-        button: "Claim 14 day free",
+        button: "Claim free demo",
         beforeStats: true,
         images: [
           {
@@ -345,7 +345,7 @@ export const industries: Industry[] = [
     ],
     ctaTitle: "Ready to Modernize Your Menu?",
     ctaText: "Join thousands of successful restaurants enhancing their dining experience.",
-    ctaButton: "Start Free Trial",
+    ctaButton: "Start free trial"
   },
   {
     slug: "corporate",
@@ -354,8 +354,8 @@ export const industries: Industry[] = [
     eyebrow: "CORPORATE OFFICES",
     title: "Corporate Offices",
     lede: "From company announcements to KPIs and live updates — display everything that matters, in real time, across all office locations. Keep your teams informed, aligned, and engaged — without sending another email.",
-    heroPrimary: "Claim 14-Day Free Trial",
-    heroSecondary: "Contact Us",
+    heroPrimary: "Claim 14-day free trial",
+    heroSecondary: "Contact us",
     image: office,
     alt: "LVM office towers in Münster, Germany, photographed in 2026",
     stage: {
@@ -433,7 +433,7 @@ export const industries: Industry[] = [
     ],
     ctaTitle: "Connect Your Team Today",
     ctaText: "Modernize your workplace communication.",
-    ctaButton: "Get Started",
+    ctaButton: "Get started",
   },
   {
     slug: "healthcare",
@@ -442,8 +442,8 @@ export const industries: Industry[] = [
     eyebrow: "HEALTHCARE & HOSPITALS",
     title: "Healthcare & Hospitals",
     lede: "From queue updates to health awareness content, your displays become tools for better patient experience.",
-    heroPrimary: "Claim 14-Day Free Trial",
-    heroSecondary: "Contact Us",
+    heroPrimary: "Claim 14-day free trial",
+    heroSecondary: "Contact us",
     image: hospital,
     alt: "Hôpital Rangueil in Toulouse, France, July 2026",
     stage: {
@@ -517,7 +517,7 @@ export const industries: Industry[] = [
     ],
     ctaTitle: "Enhance Your Clinic",
     ctaText: "Better care through digital clarity.",
-    ctaButton: "Learn More",
+    ctaButton: "Learn more",
   },
   {
     slug: "education",
@@ -526,8 +526,8 @@ export const industries: Industry[] = [
     eyebrow: "EDUCATION INSTITUTIONS",
     title: "Education Institutions",
     lede: "Ensure students and staff always stay informed — without manual effort.",
-    heroPrimary: "Claim 14-Day Free Trial",
-    heroSecondary: "Contact Us",
+    heroPrimary: "Claim 14-day free trial",
+    heroSecondary: "Contact us",
     image: library,
     alt: "Atrium of the State Library of Queensland, Brisbane, 2026",
     stage: {
@@ -601,7 +601,7 @@ export const industries: Industry[] = [
     ],
     ctaTitle: "Connect Your Campus",
     ctaText: "Empower your student body and staff.",
-    ctaButton: "Get Started",
+    ctaButton: "Get started",
   },
   {
     slug: "gyms",
@@ -610,8 +610,8 @@ export const industries: Industry[] = [
     eyebrow: "GYMS & FITNESS",
     title: "A gym is not just about equipment — it's about energy and experience. Birrung helps fitness centers display class schedules, trainer profiles, and motivational content across screens.",
     lede: "Keep your members informed, inspired, and engaged every day.",
-    heroPrimary: "Claim 14-Day Free Trial",
-    heroSecondary: "Contact Us",
+    heroPrimary: "Claim 14-day free trial",
+    heroSecondary: "Contact us",
     image: gym,
     alt: "Sports hall De Klodde in Zele, Belgium, photographed in 2026",
     stage: {
@@ -685,7 +685,7 @@ export const industries: Industry[] = [
     ],
     ctaTitle: "Energize Your Gym",
     ctaText: "Upgrade your member experience today.",
-    ctaButton: "Start Today",
+    ctaButton: "Start today",
   },
   {
     slug: "worship",
@@ -694,7 +694,7 @@ export const industries: Industry[] = [
     eyebrow: "PLACES OF WORSHIP",
     title: "Inspire and connect with digital displays",
     lede: "Enhance the worship experience by displaying hymn lyrics, service times, community announcements, and upcoming events on vibrant digital screens.",
-    heroPrimary: "Get Started Now",
+    heroPrimary: "Get started now",
     image: churchAu,
     alt: "All Saints Anglican Church, Henley Brook, Western Australia, 2026",
     stage: {
@@ -781,7 +781,7 @@ export const industries: Industry[] = [
     ],
     ctaTitle: "Connect Your Community",
     ctaText: "Empower your congregation today.",
-    ctaButton: "Get Started",
+    ctaButton: "Get started",
   },
 ];
 

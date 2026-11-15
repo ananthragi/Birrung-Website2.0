@@ -7,7 +7,7 @@ import type { ModalName } from "@/lib/site";
 const titles: Record<ModalName, { id: string; title: string; lede: string }> = {
   demo: {
     id: "demo-title",
-    title: "Book a live demo",
+    title: "Book a free demo",
     lede: "See Birrung in action. Let our experts show you how to transform your screens.",
   },
   trial: {
@@ -77,8 +77,13 @@ export function Modals({ name, onClose }: { name: ModalName | null; onClose: () 
         <button className="modal-x" type="button" data-close aria-label="Close" onClick={onClose}>
           ×
         </button>
-        <h2 id={copy.id}>{copy.title}</h2>
-        <p className="modal-lede">{copy.lede}</p>
+        <div className="modal-head">
+          <p className="eyebrow">
+            <i /> {name === "demo" ? "Live walkthrough" : "Free trial"}
+          </p>
+          <h2 id={copy.id}>{copy.title}</h2>
+          <p className="modal-lede">{copy.lede}</p>
+        </div>
         <EnquiryForm key={name} kind={name} />
       </div>
     </div>

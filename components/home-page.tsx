@@ -129,11 +129,8 @@ export function HomePage() {
               Imagine it is Monday morning and plans have changed. There is a new offer to promote or an announcement everyone needs to see or a message that is already out of date. All you need to do is to open one dashboard, make the change, and within seconds every screen in every location shows the update. It does not matter whether that is a shop window, a reception area, a classroom or a factory floor. There are no USB sticks to carry and nobody needs to go on site. The right message is on the right screen at the right time, and you are in control from wherever you are.
             </p>
             <div className="hero-actions">
-              <OpenButton className="btn btn-gold" modal="trial">
-                Free Demo
-              </OpenButton>
-              <OpenButton className="btn btn-line hero-cta-desktop" modal="demo">
-                Request a demo
+              <OpenButton className="btn btn-gold" modal="demo">
+                Claim free demo
               </OpenButton>
               <a
                 className="btn btn-line hero-cta-mobile"
@@ -223,8 +220,8 @@ export function HomePage() {
           <StepShow steps={steps} />
           <div className="after-steps">
             <p>14-day free trial. No credit card required.</p>
-            <OpenButton className="btn btn-gold" modal="trial">
-              Sign in now to create an account
+            <OpenButton className="btn btn-gold" modal="demo">
+              Claim free demo
             </OpenButton>
           </div>
         </div>
@@ -335,8 +332,8 @@ export function HomePage() {
                   </li>
                 ))}
               </ul>
-              <OpenButton className="btn btn-gold" modal="trial">
-                Free Demo
+              <OpenButton className="btn btn-gold" modal="demo">
+                Claim free demo
               </OpenButton>
             </article>
             <article className="plan plan-ent">
@@ -350,7 +347,7 @@ export function HomePage() {
                 ))}
               </ul>
               <OpenButton className="btn btn-gold" modal="demo">
-                Free Demo
+                Claim free demo
               </OpenButton>
             </article>
           </div>

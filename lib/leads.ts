@@ -35,7 +35,8 @@ export class LeadSubmitError extends Error {
 
 export async function submitLead(
   kind: LeadKind,
-  payload: LeadPayload
+  payload: LeadPayload,
+  requestType?: string,
 ): Promise<LeadResponse> {
   const response = await fetch(TRAIL_API, {
     method: "POST",
@@ -45,7 +46,7 @@ export async function submitLead(
     },
     body: JSON.stringify({
       ...payload,
-      request_type: REQUEST_TYPE[kind],
+      request_type: requestType ?? REQUEST_TYPE[kind],
     }),
   });
 
