@@ -80,9 +80,15 @@ export function SolutionRest() {
 export function SolutionSection({
   id = "solution",
   showRest = true,
+  eyebrow = "Solution",
+  title = "Your campaign, your rules",
+  lede = "Everything you need to manage, organize, and deploy video advertising campaigns. Launch when you are ready.",
 }: {
   id?: string;
   showRest?: boolean;
+  eyebrow?: string;
+  title?: string;
+  lede?: string;
 }) {
   return (
     <Reveal as="section" className="section" id={id}>
@@ -90,11 +96,11 @@ export function SolutionSection({
         <div className="section-head">
           <div>
             <p className="eyebrow">
-              <i /> Solution
+              <i /> {eyebrow}
             </p>
-            <h2>Your campaign, your rules.</h2>
+            <h2>{title}</h2>
           </div>
-          <p className="lede">Everything you need to manage, organize, and deploy video advertising campaigns. Launch when you are ready.</p>
+          <p className="lede">{lede}</p>
         </div>
         <div className="bento bento-tools">
           <article className="tile tile-upload">
@@ -114,7 +120,7 @@ export function SolutionSection({
         <article className="tile tile-feature tile-analytics campaign-analytics" id="analytics">
           <div>
             <p className="tile-kicker">Realtime analytics</p>
-            <h3>Know the moment a screen slips.</h3>
+            <h3>Know the moment a screen slips</h3>
             <p>Live status for every display and every campaign. One clear alert when something needs a look.</p>
           </div>
           <div className="analytics-stage" aria-hidden="true">

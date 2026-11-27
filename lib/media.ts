@@ -1,15 +1,15 @@
 import type { StaticImageData } from "next/image";
-import chapel from "@/images/net-chapel.jpg";
-import cinema from "@/images/cinema.jpg";
-import coffee from "@/images/coffee.jpg";
-import education from "@/images/education.jpg";
-import gym from "@/images/gym.jpg";
-import health from "@/images/health.jpg";
-import logo from "@/images/logo.png";
-import office from "@/images/office.jpg";
-import restaurant from "@/images/restaurant.jpg";
-import retail from "@/images/retail.jpg";
-import worship from "@/images/worship.jpg";
+import chapel from "@/images/net-chapel.webp";
+import cinema from "@/images/cinema.webp";
+import coffee from "@/images/coffee.webp";
+import education from "@/images/education-home-card.webp";
+import gym from "@/images/gym.webp";
+import healthcareHome from "@/images/healthcare-home-card.webp";
+import logo from "@/images/logo.webp";
+import office from "@/images/office.webp";
+import restaurant from "@/images/restaurant.webp";
+import retail from "@/images/retail.webp";
+import worship from "@/images/worship-lobby-welcome.webp";
 
 export { logo };
 
@@ -63,19 +63,19 @@ export const venues: {
   {
     slug: "healthcare",
     className: "v-health",
-    image: health,
+    image: healthcareHome,
     title: "Healthcare and hospitals",
     text: "Engage patients and visitors with care",
-    alt: "Hospital reception with an information desk and digital kiosks",
+    alt: "Clinic entrance with a digital welcome screen visible in the lobby",
     href: "/solution/healthcare",
   },
   {
     slug: "education",
     className: "v-edu",
     image: education,
-    title: "Education institutions",
-    text: "Inspire students and faculty on campus",
-    alt: "Contemporary campus building under a clear sky",
+    title: "Education",
+    text: "Smarter Screens for Smarter Campuses",
+    alt: "University campus courtyard with a digital info screen visible in the atrium",
     href: "/solution/education",
   },
   {
@@ -92,10 +92,21 @@ export const venues: {
     className: "v-worship",
     image: worship,
     title: "Places of worship",
-    text: "Engage your congregation with digital notice boards",
-    alt: "Chapel interior with timber arches and coloured light",
+    text: "Welcome, Inform and Inspire everyone who walks through your doors",
+    alt: "Church foyer with digital welcome and event signage",
     href: "/solution/worship",
   },
 ];
 
-export const hero = { coffee, restaurant, office, worship, retail, health, gym, education, chapel, cinema };
+export const hero = {
+  coffee,
+  restaurant,
+  office,
+  worship,
+  retail,
+  health: healthcareHome,
+  gym,
+  education,
+  chapel,
+  cinema,
+};

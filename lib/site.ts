@@ -1,5 +1,12 @@
-export const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://birrung.com.au";
+function resolveSiteUrl() {
+  const raw =
+    process.env.NEXT_PUBLIC_SITE_URL?.trim() ||
+    (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "") ||
+    "https://birrung.com.au";
+  return /^https?:\/\//i.test(raw) ? raw.replace(/\/$/, "") : `https://${raw.replace(/\/$/, "")}`;
+}
+
+export const siteUrl = resolveSiteUrl();
 
 export const siteName = "Birrung";
 
@@ -42,42 +49,42 @@ export type SolutionPage = {
 };
 
 export const solutionPages: SolutionPage[] = [
-  { slug: "retail", href: "/solution/retail", label: "Retail", show: false },
+  { slug: "retail", href: "/solution/retail", label: "Retail", show: true },
   {
     slug: "hospitality",
     href: "/solution/hospitality",
     label: "Hospitality",
-    show: false,
+    show: true,
   },
   {
     slug: "corporate",
     href: "/solution/corporate",
     label: "Corporate offices",
-    show: false,
+    show: true,
   },
   {
     slug: "healthcare",
     href: "/solution/healthcare",
     label: "Healthcare",
-    show: false,
+    show: true,
   },
   {
     slug: "education",
     href: "/solution/education",
     label: "Education",
-    show: false,
+    show: true,
   },
   {
     slug: "gyms",
     href: "/solution/gyms",
     label: "Gyms and fitness",
-    show: false,
+    show: true,
   },
   {
     slug: "worship",
     href: "/solution/worship",
     label: "Places of worship",
-    show: false,
+    show: true,
   },
 ];
 

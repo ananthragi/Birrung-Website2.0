@@ -1,0 +1,14 @@
+services:
+  mysql:
+    image: mysql:8.4
+    restart: unless-stopped
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: birrung
+      MYSQL_DATABASE: birrung
+    volumes:
+      - birrung_mysql:/var/lib/mysql
+
+volumes:
+  birrung_mysql:

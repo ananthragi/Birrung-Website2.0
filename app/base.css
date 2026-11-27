@@ -13,6 +13,8 @@
   --clay: #9d4328;
   --ivory-dim: rgba(255, 252, 247, 0.72);
   --shadow: 0 22px 60px rgba(16, 33, 28, 0.12);
+  --font-serif: "Fraunces";
+  --font-sans: "Outfit";
   --serif: var(--font-serif), "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
   --sans: var(--font-sans), "Avenir Next", "Segoe UI", sans-serif;
 }
@@ -1290,16 +1292,22 @@ a.venue-card:focus-visible {
 .stars svg { width: 13px; height: 13px; fill: currentColor; }
 .stars svg.dim { opacity: 0.35; }
 
-.plans { display: grid; gap: 0.9rem; }
+.plans {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.65rem;
+  align-items: stretch;
+}
 
 .plan {
-  border-radius: 20px;
-  padding: 1.35rem 1.2rem 1.25rem;
+  border-radius: 16px;
+  padding: 1rem 0.75rem 0.9rem;
   background: var(--ivory);
   border: 1px solid rgba(22, 36, 31, 0.08);
   display: flex;
   flex-direction: column;
-  gap: 0.9rem;
+  gap: 0.65rem;
+  min-width: 0;
 }
 
 .plan-pop {
@@ -1319,19 +1327,19 @@ a.venue-card:focus-visible {
   margin: 0;
   background: var(--gold);
   color: var(--ink);
-  font-size: 0.75rem;
+  font-size: 0.62rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   border-radius: 999px;
-  padding: 0.28rem 0.6rem;
+  padding: 0.22rem 0.45rem;
 }
 
 .plan h3 {
   margin: 0;
   font-family: var(--serif);
   font-weight: 500;
-  font-size: 2rem;
+  font-size: clamp(1.25rem, 4.5vw, 2rem);
   letter-spacing: -0.03em;
 }
 
@@ -1339,14 +1347,15 @@ a.venue-card:focus-visible {
   margin: 0;
   font-family: var(--serif);
   font-weight: 500;
-  font-size: clamp(3rem, 6vw, 4.2rem);
+  font-size: clamp(1.7rem, 6vw, 4.2rem);
   letter-spacing: -0.045em;
-  line-height: 0.9;
+  line-height: 0.95;
 }
 
 .price small {
+  display: inline-block;
   font-family: var(--sans);
-  font-size: 0.95rem;
+  font-size: clamp(0.7rem, 2.4vw, 0.95rem);
   letter-spacing: 0;
   font-weight: 500;
   color: var(--muted);
@@ -1359,19 +1368,27 @@ a.venue-card:focus-visible {
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 0.55rem;
+  gap: 0.4rem;
+  font-size: clamp(0.72rem, 2.6vw, 1rem);
+  line-height: 1.35;
 }
 
 .plan li {
   display: flex;
-  gap: 0.55rem;
+  gap: 0.4rem;
   align-items: flex-start;
 }
 
-.plan svg { width: 18px; height: 18px; flex: none; margin-top: 0.15rem; color: var(--euca); }
+.plan svg { width: 14px; height: 14px; flex: none; margin-top: 0.12rem; color: var(--euca); }
 .plan-ent svg { color: var(--gold); }
 
-.plan .btn { margin-top: auto; width: 100%; }
+.plan .btn {
+  margin-top: auto;
+  width: 100%;
+  min-height: 42px;
+  padding: 0.55rem 0.6rem;
+  font-size: clamp(0.78rem, 2.6vw, 0.98rem);
+}
 
 .contact-grid { display: grid; gap: 0.9rem; }
 
@@ -1923,7 +1940,7 @@ a.venue-card:focus-visible {
   .proof-list li { padding: 0.95rem 0.75rem 0.9rem; }
   .proof-list strong { font-size: 1.7rem; }
   .proof-list span { font-size: 0.8rem; }
-  .hero-actions .btn { flex: 1 1 9.5rem; }
+  .hero-actions .btn { flex: 0 1 auto; width: auto; }
   .section-head h2,
   .block-title { font-size: clamp(2.05rem, 9vw, 2.6rem); }
   .price { font-size: 2.7rem; }
@@ -1962,7 +1979,24 @@ a.venue-card:focus-visible {
   .modal { place-items: center; padding: 1.25rem; }
   .modal-panel { border-radius: 18px; padding: 1.25rem 1.35rem 1.15rem; }
   .metric-list { grid-template-columns: 1fr 1fr; }
-  .plans { grid-template-columns: 1fr 1fr; align-items: stretch; }
+  .plans { gap: 0.9rem; }
+  .plan {
+    border-radius: 20px;
+    padding: 1.35rem 1.2rem 1.25rem;
+    gap: 0.9rem;
+  }
+  .badge {
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    padding: 0.28rem 0.6rem;
+  }
+  .plan ul { gap: 0.55rem; }
+  .plan li { gap: 0.55rem; }
+  .plan svg { width: 18px; height: 18px; margin-top: 0.15rem; }
+  .plan .btn {
+    min-height: 48px;
+    padding: 0.7rem 1.1rem;
+  }
 }
 
 @media (min-width: 900px) {

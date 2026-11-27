@@ -1924,9 +1924,74 @@
   overflow: hidden;
 }
 
-.sol-photo img {
+.sol-photo img,
+.sol-photo video {
   object-fit: cover;
   object-position: center center;
+}
+
+.sol-photo.sol-video {
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 4 / 3;
+  background: var(--sand);
+}
+
+.sol-photo.sol-video img,
+.sol-photo.sol-video video {
+  object-fit: contain;
+  object-position: center center;
+}
+
+.sol-photo.sol-video img.is-video-poster {
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.sol-photo.sol-video video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  border: 0;
+  z-index: 1;
+}
+
+.sol-video-mute {
+  position: absolute;
+  right: 0.85rem;
+  bottom: 0.85rem;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.25rem;
+  padding: 0.4rem 0.75rem;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 248, 244, 0.94);
+  color: var(--ink);
+  box-shadow: 0 8px 22px rgba(28, 20, 18, 0.16);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+}
+
+.sol-video-mute svg {
+  width: 1rem;
+  height: 1rem;
+  flex: none;
+}
+
+.sol-video-mute:hover {
+  background: #fff;
+}
+
+.sol-video-mute:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
 }
 
 .sol-carousel {
@@ -2152,6 +2217,9 @@
 }
 
 .sol-photo.is-retail img { object-position: 28% center; }
+.sol-photo.is-wayfinding img { object-position: left center; }
+.sol-photo.is-screen-right img { object-position: right center; }
+.sol-photo.is-screen-left img { object-position: left center; }
 
 .sol-split {
   display: grid;
@@ -2168,30 +2236,80 @@
 
 .sol-cta .lede { color: #fff; }
 
+.solution-page {
+  --sol-section-y: clamp(3.25rem, 5.5vw, 5rem);
+  --sol-section-y-tight: clamp(1.35rem, 2.4vw, 2rem);
+}
+
+.solution-page .hero-copy,
+.solution-page .lede,
+.solution-page .about-copy p,
+.solution-page .sol-faq details p,
+.solution-page .tile-upload > div > p,
+.solution-page .tile-central > div > p,
+.solution-page .campaign-analytics > div > p,
+.solution-page .tile-hardware > div > p:not(.tile-kicker) {
+  text-align: justify;
+  text-wrap: pretty;
+}
+
+.home-page .hero-copy,
+.home-page .hero-aside {
+  text-align: justify;
+  text-wrap: pretty;
+}
+
 .solution-page .section,
 .solution-page .section.about,
 .solution-page .section.sol-offline,
 .solution-page .section.sol-network,
 .solution-page .section.sol-how,
 .solution-page .section.sol-why,
-.solution-page .section.metrics {
-  margin-top: 0;
-  margin-bottom: 0;
-  padding-top: clamp(3.25rem, 5.5vw, 5rem);
-  padding-bottom: clamp(3.25rem, 5.5vw, 5rem);
-}
-
+.solution-page .section.metrics,
 .solution-page .section[id$="-hardware"],
-.solution-page .section[id$="-solution"] {
-  padding-top: clamp(3.25rem, 5.5vw, 5rem);
-  padding-bottom: clamp(3.25rem, 5.5vw, 5rem);
-}
-
+.solution-page .section[id$="-solution"],
 .solution-page #pricing.section,
 .solution-page #contact.section,
 .solution-page #how.section {
-  padding-top: clamp(3.25rem, 5.5vw, 5rem);
-  padding-bottom: clamp(3.25rem, 5.5vw, 5rem);
+  margin-top: 0;
+  margin-bottom: 0;
+  padding-top: var(--sol-section-y);
+  padding-bottom: var(--sol-section-y);
+}
+
+/* Hardware + dashboard tools read as one block (worship, etc.) */
+.solution-page .section[id$="-hardware"] {
+  padding-bottom: var(--sol-section-y-tight);
+}
+
+.solution-page .section[id$="-hardware"] + .section.sol-network {
+  padding-top: var(--sol-section-y-tight);
+}
+
+/* Offline card + network grid (hospitality) */
+.solution-page .section.sol-offline {
+  padding-bottom: var(--sol-section-y-tight);
+}
+
+.solution-page .section.sol-offline + .section.sol-network {
+  padding-top: var(--sol-section-y-tight);
+}
+
+/* Why Birrung → pricing (same rhythm as home) */
+.solution-page .section.sol-why {
+  padding-bottom: var(--sol-section-y-tight);
+}
+
+.solution-page .section.sol-why + #pricing.section {
+  padding-top: var(--sol-section-y-tight);
+}
+
+.solution-page #pricing.section {
+  padding-bottom: var(--sol-section-y-tight);
+}
+
+.solution-page #pricing.section + #contact.section {
+  padding-top: var(--sol-section-y-tight);
 }
 
 .why-grid { display: grid; gap: 0.8rem; }

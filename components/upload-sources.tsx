@@ -1,10 +1,11 @@
 "use client";
 
 import Image, { type StaticImageData } from "next/image";
-import { useEffect, useState } from "react";
-import cafe from "@/images/net-cafe.jpg";
-import gym from "@/images/net-gym.jpg";
-import lobby from "@/images/net-lobby.jpg";
+import { useInView } from "motion/react";
+import { useEffect, useRef, useState } from "react";
+import cafe from "@/images/net-cafe.webp";
+import gym from "@/images/net-gym.webp";
+import lobby from "@/images/net-lobby.webp";
 
 const sets: {
   bucket: string;
@@ -90,6 +91,8 @@ function shownCount(progress: number) {
 }
 
 export function UploadSources() {
+  const rootRef = useRef<HTMLDivElement>(null);
+  const inView = useInView(rootRef, { once: true, amount: 0.35 });
   const [setIndex, setSetIndex] = useState(0);
   const [active, setActive] = useState(0);
   const [progress, setProgress] = useState(0);
@@ -102,6 +105,7 @@ export function UploadSources() {
   const showSite = active === 3 && progress > 0.55;
 
   useEffect(() => {
+    if (!inView) return;
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (media.matches) {
       setProgress(1);
@@ -126,10 +130,10 @@ export function UploadSources() {
       window.clearInterval(tick);
       window.clearTimeout(next);
     };
-  }, [active]);
+  }, [active, inView]);
 
   return (
-    <div className="xfer sources">
+    <div ref={rootRef} className="xfer sources">
       <div className={active === 0 ? "source source-drive is-on" : "source source-drive"}>
         <div className="source-head">
           <p className="source-kicker">

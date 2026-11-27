@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import dynamic from "next/dynamic";
 import { CountUp } from "@/components/count-up";
 import { FeatureCarousel } from "@/components/feature-carousel";
+import { FeatureVideo } from "@/components/feature-video";
 import { SolutionStage } from "@/components/solution-stage";
 import { HardwareSection } from "@/components/hardware-section";
 import { SolutionRest, SolutionSection } from "@/components/solution-section";
@@ -16,6 +17,7 @@ import { Check } from "@/components/sprite";
 import { StepShow } from "@/components/step-show";
 import { JsonLd } from "@/lib/jsonld";
 import { WhyBirrung } from "@/components/why-birrung";
+import { mergeIndustryWithCms } from "@/lib/cms";
 import { industries, industryBySlug, type Industry } from "@/lib/industries";
 import { address, email, isSolutionShown, phoneDisplay, phoneHref, siteUrl, visibleSolutionPages } from "@/lib/site";
 
@@ -102,10 +104,17 @@ function FeatureBlock({
   return (
     <Reveal as="section" className="section">
       <div className={flip ? "wrap sol-split is-flip" : "wrap sol-split"}>
-        {slides.length > 1 ? (
+        {feature.video ? (
+          <FeatureVideo
+            src={feature.video}
+            alt={feature.alt}
+            poster={feature.image}
+            className={feature.photoClass}
+          />
+        ) : slides.length > 1 ? (
           <FeatureCarousel slides={slides} />
         ) : (
-          <div className="sol-photo">
+          <div className={["sol-photo", feature.photoClass].filter(Boolean).join(" ")}>
             <Image
               src={feature.image}
               alt={feature.alt}
@@ -143,7 +152,7 @@ function HowItWorks() {
             <p className="eyebrow">
               <i /> How it works
             </p>
-            <h2>Live in four steps.</h2>
+            <h2>Live in four steps</h2>
           </div>
           <p className="lede">Get your video ads live in just 4 simple steps.</p>
         </div>
@@ -165,7 +174,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  const industry = industryBySlug(slug);
+  const industry = await mergeIndustryWithCms(slug);
   if (!industry || !isSolutionShown(slug)) return {};
   return {
     title: industry.pageTitle,
@@ -181,7 +190,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function IndustryPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const industry = industryBySlug(slug);
+  const industry = await mergeIndustryWithCms(slug);
   if (!industry || !isSolutionShown(slug)) notFound();
 
   return (
@@ -223,20 +232,32 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
         </div>
       </section>
 
+      {industry.hardwareBeforeFeatures ? <HardwareSection id={`${industry.slug}-hardware`} /> : null}
+
       {industry.useHardwareSection ? (
         <>
-          <HardwareSection id={`${industry.slug}-hardware`} />
+          {!industry.hardwareBeforeFeatures ? <HardwareSection id={`${industry.slug}-hardware`} /> : null}
           <HowItWorks />
         </>
-      ) : (
-        <SolutionSection id={`${industry.slug}-solution`} showRest={!industry.offline} />
-      )}
+      ) : !industry.solutionAfterBeforeStats ? (
+        <SolutionSection
+          id={`${industry.slug}-solution`}
+          showRest={!industry.offline && !industry.solutionRestAfterHardware}
+        />
+      ) : null}
 
       {industry.features
         .filter((feature) => feature.beforeStats)
         .map((feature, index) => (
           <FeatureBlock key={feature.title} feature={feature} flip={index % 2 === 1} />
         ))}
+
+      {industry.solutionAfterBeforeStats ? (
+        <SolutionSection
+          id={`${industry.slug}-solution`}
+          showRest={!industry.offline && !industry.solutionRestAfterHardware}
+        />
+      ) : null}
 
       <Reveal as="section" className="section metrics" labelledBy={industry.statsHead ? `${industry.slug}-stats` : undefined}>
         <div className="wrap">
@@ -256,7 +277,7 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
               <article className="metric" key={stat.text}>
                 <p className="metric-num">
                   <CountUp to={stat.value} decimals={stat.decimals} />
-                  <span className="metric-unit">%</span>
+                  <span className="metric-unit">{stat.unit ?? "%"}</span>
                 </p>
                 <div>
                   <p>{stat.text}</p>
@@ -325,7 +346,21 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
         </Reveal>
       ) : null}
 
-      {!industry.useHardwareSection ? <HowItWorks /> : null}
+      {!industry.useHardwareSection ? (
+        <>
+          {industry.hardwareBeforeHowItWorks && !industry.hardwareBeforeFeatures ? (
+            <HardwareSection id={`${industry.slug}-hardware`} />
+          ) : null}
+          {industry.solutionRestAfterHardware ? (
+            <Reveal as="section" className="section sol-network">
+              <div className="wrap">
+                <SolutionRest />
+              </div>
+            </Reveal>
+          ) : null}
+          <HowItWorks />
+        </>
+      ) : null}
 
       {/* {industry.reviewsTitle ? (
         <Reveal as="section" className="section on-night">
@@ -357,7 +392,7 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
               <p className="eyebrow">
                 <i /> Simple, transparent pricing
               </p>
-              <h2>Pay for the screens you use.</h2>
+              <h2>Pay for the screens you use</h2>
             </div>
             <p className="lede">Choose a plan that fits your advertising needs. Scale up or down anytime.</p>
           </div>

@@ -1,10 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useInView } from "motion/react";
+import { useEffect, useRef, useState } from "react";
 
 const DWELL_MS = 3400;
 
 export function StepShow({ steps }: { steps: readonly (readonly string[])[] }) {
+  const rootRef = useRef<HTMLDivElement>(null);
+  const inView = useInView(rootRef, { once: true, amount: 0.35 });
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
   const [motionOk, setMotionOk] = useState(true);
@@ -19,22 +22,21 @@ export function StepShow({ steps }: { steps: readonly (readonly string[])[] }) {
   }, []);
 
   useEffect(() => {
-    if (!motionOk || paused) return;
+    if (!inView || !motionOk || paused) return;
     const id = window.setInterval(() => {
       setActive((current) => (current + 1) % steps.length);
     }, DWELL_MS);
     return () => window.clearInterval(id);
-  }, [motionOk, paused, run, steps.length]);
+  }, [inView, motionOk, paused, run, steps.length]);
 
   function choose(index: number) {
     setActive(index);
     setRun((value) => value + 1);
   }
 
-  const current = steps[active];
-
   return (
     <div
+      ref={rootRef}
       className="step-show"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
@@ -62,7 +64,7 @@ export function StepShow({ steps }: { steps: readonly (readonly string[])[] }) {
               <h3>{step[1]}</h3>
               <p>{step[2]}</p>
               <p className="step-meta">{step[3]}</p>
-              {on && motionOk ? <span key={`${active}-${run}`} className="step-progress" /> : null}
+              {on && motionOk && inView ? <span key={`${active}-${run}`} className="step-progress" /> : null}
             </li>
           );
         })}

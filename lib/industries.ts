@@ -1,22 +1,42 @@
 import type { StaticImageData } from "next/image";
-import churchAu from "@/images/au-church-2026.jpg";
-import library from "@/images/au-library-2026.jpg";
-import campus from "@/images/eu-campus-2026.jpg";
-import churchEu from "@/images/eu-church-2026.jpg";
-import gym from "@/images/eu-gym-2026.jpg";
-import hospital from "@/images/eu-hospital-2026.jpg";
-import office from "@/images/eu-office-2026.jpg";
-import breakfast from "@/images/hospitality-breakfast.jpg";
-import lunch from "@/images/hospitality-lunch.jpg";
-import dinner from "@/images/hospitality-dinner.jpg";
-import pubTaps from "@/images/hospitality-pub-taps.jpg";
-import motel from "@/images/hospitality-motel.jpg";
-import cafeSpecials from "@/images/hospitality-cafe-specials.jpg";
-import takeawayCounter from "@/images/hospitality-takeaway-counter.jpg";
-import windowSpecials from "@/images/hospitality-window-specials.jpg";
-import retailStore from "@/images/retail-store-screens.jpg";
-import retailWindow from "@/images/retail-window-sale.jpg";
-import retailFloor from "@/images/retail-floor-screens.jpg";
+import worshipLobbyWelcome from "@/images/worship-lobby-welcome.webp";
+import worshipEventsKiosk from "@/images/worship-events-kiosk.webp";
+import worshipCommunity from "@/images/worship-community.webp";
+import worshipCommunityScreen from "@/images/worship-community-screen.webp";
+import worshipLiveStream from "@/images/worship-live-stream.webp";
+import worshipWayfinding from "@/images/worship-wayfinding-foyer.webp";
+import gym from "@/images/eu-gym-2026.webp";
+import healthcareClinic from "@/images/healthcare-clinic-signage.webp";
+import healthcareKiosks from "@/images/healthcare-hospital-kiosks.webp";
+import healthcareHeroWaiting from "@/images/healthcare-hero-waiting.webp";
+import healthcareStaffBoard from "@/images/healthcare-staff-board.webp";
+import healthcareCorridorCampaign from "@/images/healthcare-corridor-campaign.webp";
+import healthcareQueueBoard from "@/images/healthcare-queue-board.webp";
+import healthcareWayfindingLobby from "@/images/healthcare-wayfinding-lobby.webp";
+import healthcareVisitorNotice from "@/images/healthcare-visitor-notice.webp";
+import healthcarePharmacyScreen from "@/images/healthcare-pharmacy-screen.webp";
+import healthcareImagingDir from "@/images/healthcare-imaging-dir.webp";
+import educationSaferCampus from "@/images/education-safer-campus.webp";
+import educationHero from "@/images/education-hero-announcements.webp";
+import educationLoopLobby from "@/images/education-loop-lobby.webp";
+import educationExamBoard from "@/images/education-exam-board.webp";
+import educationRoomChange from "@/images/education-room-change.webp";
+import educationExamDay from "@/images/education-exam-day.webp";
+import educationShuttle from "@/images/education-shuttle-board.webp";
+import educationSocialFeed from "@/images/education-social-feed.webp";
+import educationLibrary from "@/images/education-library-screen.webp";
+import office from "@/images/eu-office-2026.webp";
+import breakfast from "@/images/hospitality-breakfast.webp";
+import lunch from "@/images/hospitality-lunch.webp";
+import dinner from "@/images/hospitality-dinner.webp";
+import pubTaps from "@/images/hospitality-pub-taps.webp";
+import motel from "@/images/hospitality-motel.webp";
+import cafeSpecials from "@/images/hospitality-cafe-specials.webp";
+import takeawayCounter from "@/images/hospitality-takeaway-counter.webp";
+import windowSpecials from "@/images/hospitality-window-specials.webp";
+import retailStore from "@/images/retail-store-screens.webp";
+import retailWindow from "@/images/retail-window-sale.webp";
+import retailFloor from "@/images/retail-floor-screens.webp";
 
 export type IconName = "tv" | "bolt" | "spark" | "login" | "calendar" | "bell" | "clock" | "pin" | "play";
 
@@ -44,9 +64,13 @@ export type Industry = {
     sideAlt: string;
   };
   statsHead?: { eyebrow: string; title: string; lede: string };
-  stats: { value: number; decimals?: number; text: string; source?: string }[];
+  stats: { value: number; decimals?: number; unit?: string; text: string; source?: string }[];
   offline?: { title: string; lede: string; text: string; note: string };
   useHardwareSection?: boolean;
+  hardwareBeforeHowItWorks?: boolean;
+  hardwareBeforeFeatures?: boolean;
+  solutionAfterBeforeStats?: boolean;
+  solutionRestAfterHardware?: boolean;
   features: {
     tag: string;
     title: string;
@@ -55,6 +79,8 @@ export type Industry = {
     alt: string;
     button?: string;
     beforeStats?: boolean;
+    photoClass?: string;
+    video?: string;
     images?: { image: StaticImageData; alt: string }[];
   }[];
   templates?: { title: string; text: string };
@@ -141,7 +167,7 @@ export const industries: Industry[] = [
     },
     statsHead: {
       eyebrow: "On the shop floor",
-      title: "What shoppers already do.",
+      title: "What shoppers already do",
       lede: "Figures from published retail surveys. The screens meet people where the decision happens.",
     },
     stats: [
@@ -262,7 +288,7 @@ export const industries: Industry[] = [
     reviewsTitle: "What does our clients say",
     statsHead: {
       eyebrow: "On the menu",
-      title: "What a digital menu changes.",
+      title: "What a digital menu changes",
       lede: "Order value, wait time, and the cost of reprinting a board. The figures sit with each number.",
     },
     stats: [
@@ -274,7 +300,7 @@ export const industries: Industry[] = [
       { value: 29, text: "Increase in average order value when using digital menu boards over static ones." },
     ],
     offline: {
-      title: "No Internet?\nNo Problem.\nLet's go Offline",
+      title: "No Internet?\nNo Problem\nLet's go Offline",
       lede: "We understand certain retail venues who share common internet, food trucks or temporary pop up counters love to have digital signage but getting reliable internet connection can be a challenge. This is the most common issue we hear from customers even today. Birrung solves exactly the same issue.",
       text: "**Birrung works offline.** Load your menu before you leave, plug the screen on site and you are ready. Next day or next event, your menu comes with you when you power on. That's peace of mind. You can play videos, animated content, whatever you feel like that will attract your customers. It's that simple. Load your menu before you leave, plug in a screen on site, and you're ready. When you move to the next market or festival, your menu comes with you.",
       note: "Offline playback is subject to compatible screens or media players. Please talk to our team if you need further clarifications.",
@@ -400,7 +426,7 @@ export const industries: Industry[] = [
     reviewsTitle: "What our corporate clients say",
     statsHead: {
       eyebrow: "In the workplace",
-      title: "What people retain when it is visual.",
+      title: "What people retain when it is visual",
       lede: "Engagement, recall, and internal communication. Each figure names the study it comes from.",
     },
     stats: [
@@ -411,7 +437,7 @@ export const industries: Industry[] = [
     features: [
       {
         tag: "WORKPLACE COMMUNICATION",
-        title: "One Screen. Complete Visibility.",
+        title: "One Screen Complete Visibility.",
         text: "Birrung helps you broadcast company updates, dashboards, achievements, and announcements across all office screens. From reception to meeting rooms, every display becomes a communication channel.",
         image: office,
         alt: "Glass office towers linked by a bridge in Münster, 2026",
@@ -438,14 +464,17 @@ export const industries: Industry[] = [
   {
     slug: "healthcare",
     label: "Healthcare",
-    pageTitle: "Engage patients and visitors with care.",
+    pageTitle: "Calmer Waiting Rooms, Smarter Communication, Happier Patients",
     eyebrow: "HEALTHCARE & HOSPITALS",
-    title: "Healthcare & Hospitals",
-    lede: "From queue updates to health awareness content, your displays become tools for better patient experience.",
+    title: "Calmer Waiting Rooms, Smarter Communication, Happier Patients",
+    lede:
+      "Waiting for service can be a rather stressful experience. Birrung Digital Signage makes the process of providing patients and their visitors with useful and informative content easy, comfortable, and hassle-free. Inform patients about waiting times, give directions, promote vaccination, conduct health awareness campaigns or post any other necessary information using screens instead of outdated posters and crowded noticeboards. Engaging and soothing visual content such as nature videos, health tips, local news will help your patients relax and pass the waiting time faster. Directional screens eliminate patient confusion and unnecessary consultations of receptionists, so patients are not late with appointments. Post any announcement you want for new patients, important service changes or any other announcements you want your patients to see.",
     heroPrimary: "Claim 14-day free trial",
     heroSecondary: "Contact us",
-    image: hospital,
-    alt: "Hôpital Rangueil in Toulouse, France, July 2026",
+    image: healthcareHeroWaiting,
+    alt: "Calm hospital waiting room with a wall screen showing wait times and soothing health content",
+    hardwareBeforeFeatures: true,
+    solutionAfterBeforeStats: true,
     stage: {
       boards: [
         {
@@ -458,6 +487,8 @@ export const industries: Industry[] = [
             { name: "Pharmacy", when: "open" },
             { name: "Alerts", when: "clear" },
           ],
+          image: healthcareQueueBoard,
+          side: healthcareWayfindingLobby,
         },
         {
           chip: "Wayfinding is on",
@@ -469,6 +500,8 @@ export const industries: Industry[] = [
             { name: "Cafe", when: "open" },
             { name: "Exit", when: "main" },
           ],
+          image: healthcareKiosks,
+          side: healthcareImagingDir,
         },
         {
           chip: "Notice pushed",
@@ -480,33 +513,77 @@ export const industries: Industry[] = [
             { name: "Quiet", when: "please" },
             { name: "Updated", when: "just now" },
           ],
+          image: healthcareVisitorNotice,
+          side: healthcarePharmacyScreen,
         },
       ],
-      side: hospital,
-      sideAlt: "Approach to Hôpital Rangueil, Toulouse, 2026",
+      side: healthcareWayfindingLobby,
+      sideAlt: "Hospital lobby wayfinding screen with directions to departments and amenities",
     },
     reviewsTitle: "What our healthcare clients say",
     statsHead: {
       eyebrow: "In the waiting room",
-      title: "What patients already notice.",
-      lede: "Attention, perceived wait, and satisfaction. Each figure names the study it comes from.",
+      title: "What the data already shows",
+      lede: "Vaccine uptake, wayfinding cost, wait frustration, and satisfaction. Each figure names the study it comes from.",
     },
     stats: [
-      { value: 75, text: "Patients pay more attention to digital displays than posters.", source: "Source: Nielsen Study" },
-      { value: 41, text: "Patients report reduced perceived wait times with digital signage.", source: "Source: Digital Signage Today" },
-      { value: 30, text: "Increase in patient satisfaction with better communication systems.", source: "Source: Healthcare IT News" },
+      {
+        value: 173,
+        text: "NEJM evidence found that flu vaccine intake rose by a high number when patients in emergency watch a video or see the information",
+        source: "",
+      },
+      {
+        value: 4500,
+        unit: " hrs",
+        text: "As per Emory University Hospital study, lost patients and visitors cost a hospital an average of two full time staff a year just in giving directions",
+        source: "",
+      },
+      {
+        value: 75,
+        text: "As per UK Design Council, patients said digital signage reduced their frustration during wait times",
+        source: "",
+      },
+      {
+        value: 18,
+        text: "Northwestern Memorial Hospital claimed it has increased patient satisfaction levels when delays are announced timely",
+        source: "",
+      },
+      {
+        value: 24,
+        text: "Only 1 in 4 Australian patients are informed how long they will wait. We strongly believe this has to change and real-time wait updates on digital screens can help keep patients informed.",
+        source: "",
+      },
     ],
     features: [
       {
+        tag: "SCREEN MANAGEMENT",
+        title: "Manage every screen from one place",
+        text: "Management of digital screens is convenient and straightforward with our Birrung solution. Manage all your digital screens from a single dashboard in an easy-to-use interface. Schedule messages, send urgent notifications or update your staff about anything in a matter of seconds. Different messages for different locations, starting from welcoming messages in foyer, shift updates, safety messages and achievement announcements in the staff room. Ready to go templates and player software that runs 24/7 will save you time and effort to manage.",
+        image: healthcareStaffBoard,
+        alt: "Hospital staff room digital board showing shift updates, safety messages, and achievements",
+        beforeStats: true,
+      },
+      {
         tag: "WAITING AREA EXPERIENCE",
-        title: "Better Communication Starts With Better Visibility",
-        text: "Use Birrung to display queue updates, directions, health tips, and announcements across waiting areas and departments. Keep patients informed — without adding pressure on staff.",
-        image: hospital,
-        alt: "Approach to Hôpital Rangueil, Toulouse, 2026",
+        title: "Better communication starts with better visibility",
+        text: "In a busy environment, essential communications can be lost. E-mails get left unread, posters get lost in the scenery and notice boards become full of obsolete information. The staff is overworked, patients are nervous and visitors are usually at a loss about which way to go. Digital displays show your messages right where people see them — in waiting rooms, corridors, reception foyers, elevators and staff room areas. Bright and animated displays naturally attract attention and help patients, visitors and staff see and recall the necessary information such as reminders of appointments and health campaigns.\n\nUnlike static printed matter, the digital display system can be updated instantly, meaning that it is up-to-date at any given time. You can update messages all day long, customize content according to the particular location and target group and react instantly to changes no matter if there is a delay in the clinic or an emergency situation. With time, screens turn into a reliable information source for people. With Birrung, every communication is instantly clear and updated.",
+        image: healthcareClinic,
+        alt: "Clinic waiting room with digital signage behind reception showing wait times and health notices",
+        beforeStats: true,
+        images: [
+          {
+            image: healthcareClinic,
+            alt: "Clinic waiting room with digital signage behind reception showing wait times and health notices",
+          },
+          {
+            image: healthcareCorridorCampaign,
+            alt: "Hospital corridor with wall screens showing health campaigns and appointment reminders",
+          },
+        ],
       },
     ],
     whyTitle: "Why Clinics Choose Birrung",
-    whyLede: "Everything you need to succeed.",
+    whyLede: "Digital signage for calmer waiting rooms and clearer care communication.",
     reasons: reasons(screens),
     faqs: [
       ["Can we display queue or token systems?", "Yes, Birrung allows seamless integration with most queue management systems to display real-time updates."],
@@ -516,20 +593,23 @@ export const industries: Industry[] = [
       ["Will it work across multiple branches?", "Yes, you can manage screens across several clinic locations or hospital branches from a single dashboard."],
     ],
     ctaTitle: "Enhance Your Clinic",
-    ctaText: "Better care through digital clarity.",
+    ctaText: "Calmer waiting rooms. Smarter communication. Happier patients.",
     ctaButton: "Learn more",
   },
   {
     slug: "education",
     label: "Education",
-    pageTitle: "Inspire students and faculty on campus.",
-    eyebrow: "EDUCATION INSTITUTIONS",
-    title: "Education Institutions",
-    lede: "Ensure students and staff always stay informed — without manual effort.",
+    pageTitle: "Smarter Screens for Smarter Campuses",
+    eyebrow: "EDUCATION",
+    title: "Smarter Screens for Smarter Campuses",
+    lede:
+      "In today’s world students or staff would seek instant access to information regardless of their location on campus. Birrung is a perfect solution for communication. It makes it possible to deliver daily announcements, timetabling changes, promotions of events and achievements of students without having to produce yet another poster. Information is controlled and managed through a user-friendly cloud-based portal. The administrators can change information instantly on one screen or many at once, plan communications in advance, and target content to specific buildings, faculties or grades.",
     heroPrimary: "Claim 14-day free trial",
     heroSecondary: "Contact us",
-    image: library,
-    alt: "Atrium of the State Library of Queensland, Brisbane, 2026",
+    image: educationHero,
+    alt: "University atrium with a digital campus announcements board showing timetable changes and student highlights",
+    hardwareBeforeFeatures: true,
+    solutionAfterBeforeStats: true,
     stage: {
       boards: [
         {
@@ -542,6 +622,8 @@ export const industries: Industry[] = [
             { name: "Notices", when: "live" },
             { name: "Library", when: "open" },
           ],
+          image: educationExamBoard,
+          side: educationShuttle,
         },
         {
           chip: "Room change posted",
@@ -553,6 +635,8 @@ export const industries: Industry[] = [
             { name: "Shuttle", when: "4:15" },
             { name: "Clubs", when: "6:00" },
           ],
+          image: educationRoomChange,
+          side: educationSocialFeed,
         },
         {
           chip: "Exam hall is live",
@@ -564,33 +648,62 @@ export const industries: Industry[] = [
             { name: "Results", when: "Friday" },
             { name: "Quiet zone", when: "on" },
           ],
+          image: educationExamDay,
+          side: educationLibrary,
         },
       ],
-      side: campus,
-      sideAlt: "The University of Münster palace campus, photographed in 2026",
+      side: educationShuttle,
+      sideAlt: "Campus shuttle arrival board showing live transport times for students",
     },
     reviewsTitle: "What our education clients say",
     statsHead: {
       eyebrow: "On campus",
-      title: "What students already notice.",
-      lede: "Engagement, notice boards, and how fast a message gets through. Each figure names the study it comes from.",
+      title: "What the data already shows",
+      lede: "Staff time, event turnout, print savings, and how students want to hear from you. Each figure names the school or campus it comes from.",
     },
     stats: [
-      { value: 80, text: "Institutions report improved engagement through digital screens.", source: "Source: EdTech Insights" },
-      { value: 68, text: "Students notice digital signage more than notice boards.", source: "Source: Campus Digital Signage Study" },
-      { value: 50, text: "Reduction in communication delays using digital displays.", source: "Source: Education Tech Review" },
+      {
+        value: 18,
+        text: "George School Pennsylvania claims staff saved over 4 hours per week on timely communication",
+        source: "",
+      },
+      {
+        value: 40,
+        text: "Guangzhou University Shahe Campus saw an increase in event attendance from students for events",
+        source: "",
+      },
+      {
+        value: 40,
+        text: "Digital signage saved Georgia State University a whopping 40% in printing costs within just 12 months",
+        source: "",
+      },
+      {
+        value: 97,
+        text: "Students prefer digital communication over any method",
+        source: "",
+      },
     ],
     features: [
       {
+        tag: "SAFER CAMPUS",
+        title: "Safer campuses Clearer wayfinding.",
+        text: "Besides regular communications, digital signage enables the creation of a more efficient and safer environment on your campus. Emergency information and instructions can be conveyed instantaneously across all screens. Wayfinding maps for visitors and new students, transport arrival times, as well as live social media feeds can also be communicated through digital screens. Our solution scales from a single screen at a primary school to a full-scale university campus deployment.",
+        image: educationSaferCampus,
+        alt: "Students using a campus wayfinding screen with map, emergency info, and shuttle times",
+        beforeStats: true,
+      },
+      {
         tag: "CAMPUS COMMUNICATION",
-        title: "One Platform for the Entire Campus",
-        text: "Display announcements, exam schedules, event updates, and navigation info across all campus screens. Control everything centrally with Birrung.",
-        image: campus,
-        alt: "The University of Münster palace campus, photographed in 2026",
+        title: "Digital Signage that keeps everyone in the Loop",
+        text: "Whether it is a timetable update, a sports event or a vital safety announcement, your community of students needs to know about it immediately. Our digital signage system removes the mess of the bulletin boards and traditional posters with our eye-catching display panels that display the exact content in an instant. The content is instantly updated through your own PC and scheduled well in advance. Students, staff members and even visitors remain informed and connected.\n\nDigital signage goes beyond just sending out notifications and can help you create a more positive and safe school environment. From recognizing student successes to displaying artwork and sports accomplishments, greeting visitors in the reception area, and showing new parents how to navigate the campus, the possibilities are endless. Should an emergency situation arise, messages can be displayed on all screens so students know how to respond. Plus, because it cuts back on paper usage, it will also support your school’s environmental efforts.",
+        image: educationLoopLobby,
+        alt: "Campus Today digital board showing timetable update, sports match, student achievement, and a safety drill alert",
+        beforeStats: true,
+        photoClass: "is-screen-right",
       },
     ],
     whyTitle: "Why Campuses Choose Birrung",
-    whyLede: "Everything you need to succeed.",
+    whyLede: "Digital signage that keeps every campus informed, safer, and paper-light.",
     reasons: reasons(screens),
     faqs: [
       ["Can we broadcast emergency alerts instantly?", "Yes, Birrung allows you to push emergency alerts and critical notifications to all campus screens immediately."],
@@ -600,7 +713,7 @@ export const industries: Industry[] = [
       ["Is it easy for staff to use?", "Birrung is designed with an intuitive interface, allowing non-technical staff and administrators to manage content effortlessly."],
     ],
     ctaTitle: "Connect Your Campus",
-    ctaText: "Empower your student body and staff.",
+    ctaText: "Smarter screens for smarter campuses.",
     ctaButton: "Get started",
   },
   {
@@ -656,7 +769,7 @@ export const industries: Industry[] = [
     reviewsTitle: "What our gyms & fitness clients say",
     statsHead: {
       eyebrow: "On the floor",
-      title: "What members already respond to.",
+      title: "What members already respond to",
       lede: "Workout attention, class turnout, and how long members stay. Each figure names the study it comes from.",
     },
     stats: [
@@ -690,96 +803,128 @@ export const industries: Industry[] = [
   {
     slug: "worship",
     label: "Places of worship",
-    pageTitle: "Engage Your Congregation",
+    hardwareBeforeHowItWorks: true,
+    solutionRestAfterHardware: true,
+    pageTitle: "Welcome, Inform and Inspire everyone who walks through your doors",
     eyebrow: "PLACES OF WORSHIP",
-    title: "Inspire and connect with digital displays",
-    lede: "Enhance the worship experience by displaying hymn lyrics, service times, community announcements, and upcoming events on vibrant digital screens.",
+    title: "Welcome, Inform and Inspire everyone who walks through your doors",
+    lede: "We believe a place of worship is the heart of any community. It is where people come together, celebrate and support one another. Birrung helps you share the important stuff with clear, welcoming signage solutions. Whether that is service times, festival events, community news or just some words of encouragement it is all there. Bright images, video and messages all contribute to making everyone feel included, whether they are a regular or a first time visitor.",
     heroPrimary: "Get started now",
-    image: churchAu,
-    alt: "All Saints Anglican Church, Henley Brook, Western Australia, 2026",
+    image: worshipLobbyWelcome,
+    alt: "Church foyer with a large digital welcome screen showing service times and community events",
     stage: {
       boards: [
         {
-          chip: "Service times live",
+          chip: "Welcome screen live",
+          menu: "Sunday services",
+          playing: "Foyer welcome",
+          image: worshipLobbyWelcome,
+          side: worshipCommunityScreen,
+          rows: [
+            { name: "Morning", when: "9:00" },
+            { name: "Late service", when: "11:00" },
+            { name: "Guest coffee", when: "after" },
+            { name: "Youth night", when: "Fri 6:30" },
+          ],
+        },
+        {
+          chip: "Events board updated",
           menu: "This week",
-          playing: "Hymn lyrics",
+          playing: "Community events",
+          image: worshipEventsKiosk,
+          side: worshipLobbyWelcome,
           rows: [
-            { name: "Sunday", when: "9:00" },
-            { name: "Kids", when: "10:30" },
-            { name: "Events", when: "Friday" },
-            { name: "Choir", when: "7:00" },
+            { name: "Prayer", when: "Tue 7pm" },
+            { name: "Youth", when: "Fri 6:30" },
+            { name: "Bible study", when: "Wed 6pm" },
+            { name: "Volunteers", when: "signup" },
           ],
         },
         {
-          chip: "Sunday board is on",
-          menu: "Sunday",
-          playing: "Gathering",
+          chip: "Overflow feed ready",
+          menu: "Live stream",
+          playing: "YouTube link",
+          image: worshipLiveStream,
+          side: worshipEventsKiosk,
           rows: [
-            { name: "Gathering", when: "9:00" },
-            { name: "Service", when: "9:30" },
-            { name: "Kids", when: "check-in" },
-            { name: "Coffee", when: "after" },
-          ],
-        },
-        {
-          chip: "Notice pushed",
-          menu: "Notices",
-          playing: "Welcome desk",
-          rows: [
-            { name: "Hymn board", when: "live" },
-            { name: "Volunteers", when: "needed" },
-            { name: "Outreach", when: "Saturday" },
-            { name: "Welcome", when: "desk" },
+            { name: "Main hall", when: "live" },
+            { name: "Hall B", when: "overflow" },
+            { name: "Foyer", when: "mirror" },
+            { name: "Kids wing", when: "queued" },
           ],
         },
       ],
-      side: churchEu,
-      sideAlt: "Church of St Joan of Arc in Rouen, France, May 2026",
+      side: worshipEventsKiosk,
+      sideAlt: "People viewing a community events and announcements screen in a church lobby",
     },
     reviewsTitle: "What our places of worship clients say",
     statsHead: {
       eyebrow: "In the congregation",
-      title: "What a clear screen changes.",
+      title: "What a clear screen changes",
       lede: "Announcements people can read, volunteer sign-ups, and turnout for community events.",
     },
     stats: [
-      { value: 100, text: "Clarity for announcements and schedules" },
-      { value: 85, text: "Increase in volunteer sign-ups" },
-      { value: 60, text: "More participation in community events" },
+      { value: 400, text: "More views than static signs" },
+      {
+        value: 80,
+        text: "Worship venues see younger members pursue better engagement with digital screens",
+      },
+      {
+        value: 76,
+        text: "Reduction in print-related costs with digital signage for churches",
+      },
+      {
+        value: 61,
+        text: "Churches saw an increase in donation drives when messages are delivered clearly",
+      },
+      {
+        value: 49,
+        text: "Places of worship use digital signage in some form",
+      },
     ],
     features: [
       {
-        tag: "ENGAGEMENT",
-        title: "Digital Notice Boards",
-        text: "Replace paper bulletins with dynamic displays showing service times, volunteer opportunities, and congregation news.",
-        image: churchAu,
-        alt: "All Saints church at Henley Brook, Western Australia, 2026",
+        tag: "YOUR MESSAGE",
+        title: "Share what matters, your way",
+        text: "Update your screens easily. Pre-load content for key occasions and manage one or multiple sites from a single easy to use dashboard. No printing, no old notices, everyone who comes along sees the right message at the right time. Your volunteers and staff will have far less admin to do and can devote more time to the actual community work.",
+        image: worshipCommunityScreen,
+        alt: "Digital community announcements board in a modern church lobby",
+        beforeStats: true,
+      },
+      {
+        tag: "COMMUNITY",
+        title: "Keep the community connected all week",
+        text: "Places of worship are busy well beyond weekly services. Youth groups, classes, festivals, fundraisers, food drives and volunteer rosters all need to reach the right people at the right time. Digital screens replace crowded noticeboards and paper flyers with clear, eye-catching updates that are easy to keep current.\n\nContent can be updated in minutes from one simple dashboard, so a last-minute change or a new event announcement goes up straight away. Add a QR code for online giving or event sign-ups, and the community can act on what they see.",
+        image: worshipCommunity,
+        alt: "Church foyer digital screen showing weekly community events, volunteer roster, and a QR code for sign-ups",
+      },
+      {
+        tag: "LIVE STREAM",
+        title: "Stream services live from YouTube or own Website in one click",
+        text: "Broadcasting services live on Youtube has become a common practice. If you broadcast your services already or plan to broadcast prayers or events on YouTube, Birrung puts them on every screen in your building. Simply give a YouTube link, select the screens, and the stream begins live with one click. Great for overflow spaces, entryways, halls and children's spaces so that everyone can watch, even when the main venue is crowded.\n\nStream your own website? Some denominations already have a live page embedded on their own website. Simply insert your website URL into Birrung and the stream will be played across all screens, as seamlessly. This works perfectly for overflow spaces, entranceways, foyers, halls and children's spaces, so the congregation can view, when the venue is packed.",
+        image: worshipLiveStream,
+        alt: "Congregation watching a live worship stream on screens inside a cathedral sanctuary",
+        video: "/videos/church.mov",
       },
       {
         tag: "WAYFINDING",
-        title: "Interactive Kiosks",
-        text: "Help newcomers find their way around the campus, check-in for children's ministries, and display community outreach programs seamlessly.",
-        image: churchEu,
-        alt: "Church of St Joan of Arc in Rouen, France, May 2026",
+        title: "Help everyone find their way",
+        text: "Places of worship often have a lot of space: main halls, prayer rooms, classrooms, offices, kitchens, and car parks. Having screens running Birrung in entrances and passageways provide immediate orientation, pointing towards the facilities and services they need. Guide the way to today's service, a wedding or a funeral, a community event, an accessible entrance, a toilet or shoe and ablution area with maps, arrows and multilingual signage.\n\nIt is totally set and forget. Set up schedules for all your events in advance, and Birrung will update the screens live throughout the day and can change content automatically. Unlike other systems, the displays remain on screen when offline, so visitors will not be left staring in confusion.",
+        image: worshipWayfinding,
+        alt: "Family checking a foyer wayfinding screen with map, arrows, and multilingual directions to halls and facilities",
+        photoClass: "is-wayfinding",
       },
     ],
-    templates: {
-      title: "Inspiring Templates Built for Worship",
-      text: "Quickly display hymn lyrics, daily scriptures, and event schedules.",
-    },
-    whyTitle: "Smart Worship Solutions",
-    whyLede: "Easy to manage for staff and volunteers.",
-    reasons: [
-      { icon: "calendar", title: "Easy Scheduling", text: "Pre-schedule content for different services throughout the week." },
-      { icon: "login", title: "Remote Access", text: "Manage announcements from anywhere using the cloud portal." },
-      { icon: "spark", title: "Volunteer Friendly", text: "Simple and intuitive interface that anyone can use." },
-    ],
+    whyTitle: "Why Birrung?",
+    whyLede: "Digital signage for places of worship.",
+    reasons: reasons(screens),
     faqs: [
-      ["Can volunteers easily learn to use the system?", "Yes, Birrung is designed to be incredibly intuitive so volunteers with no technical background can easily manage and update content."],
-      ["Can we schedule content for specific holidays?", "Absolutely. You can schedule your content weeks or months in advance for special services and holidays."],
-      ["Does it support displaying live video feeds?", "Yes, you can integrate live video feeds seamlessly alongside your announcements and lyrics."],
+      ["Can we show YouTube or website live streams?", "Yes. Add a YouTube link or your own website URL and play the stream across selected screens with one click."],
+      ["Can we use QR codes for giving or sign-ups?", "Yes. Add QR codes to any screen so people can give online or register for events on the spot."],
+      ["Do screens keep playing when the internet drops?", "Yes. Birrung keeps scheduled content on screen when offline, then syncs when you are back online."],
+      ["Can volunteers manage content without training?", "Yes. The dashboard is built for non-technical staff and volunteers to update screens in minutes."],
     ],
-    ctaTitle: "Connect Your Community",
+    ctaTitle: "Connect your community",
     ctaText: "Empower your congregation today.",
     ctaButton: "Get started",
   },

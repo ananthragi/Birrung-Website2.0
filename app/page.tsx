@@ -1,13 +1,17 @@
 import type { Metadata } from "next";
 import { HomePage } from "@/components/home-page";
-import { description } from "@/lib/site";
+import { getHomeContent } from "@/lib/cms";
 
-export const metadata: Metadata = {
-  title: { absolute: "Birrung | Digital Signage Made Easy" },
-  description,
-  alternates: { canonical: "/" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const content = await getHomeContent();
+  return {
+    title: { absolute: content.metaTitle },
+    description: content.metaDescription,
+    alternates: { canonical: "/" },
+  };
+}
 
-export default function Page() {
-  return <HomePage />;
+export default async function Page() {
+  const content = await getHomeContent();
+  return <HomePage content={content} />;
 }

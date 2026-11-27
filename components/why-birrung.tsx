@@ -83,27 +83,36 @@ function AboutIcon({ name }: { name: (typeof points)[number]["icon"] }) {
   );
 }
 
-export function WhyBirrung() {
+export function WhyBirrung({
+  title = "Why Birrung?",
+  lede = "Digital signage software where everything you need to get your screens working in four easy steps.\nNo artwork? No problem. Upload your existing designs, or let our team create content tailored to your venue.",
+  ctaPrimary = "Claim free demo",
+  ctaSecondary = "Log in",
+  points: pointOverrides,
+}: {
+  title?: string;
+  lede?: string;
+  ctaPrimary?: string;
+  ctaSecondary?: string;
+  points?: { icon: (typeof points)[number]["icon"]; title: string; text: string }[];
+}) {
+  const items = pointOverrides?.length ? pointOverrides : points;
   return (
     <div className="about-panel">
       <div className="about-copy">
-        <h2 className="block-title">Why Birrung?</h2>
-        <p>
-          Digital signage software where everything you need to get your screens working in four easy steps.
-          <br />
-          <strong>No artwork? No problem.</strong> Upload your existing designs, or let our team create content tailored to your venue.
-        </p>
+        <h2 className="block-title">{title}</h2>
+        <p style={{ whiteSpace: "pre-line" }}>{lede}</p>
         <div className="hero-actions">
           <OpenButton className="btn btn-gold" modal="demo">
-            Claim free demo
+            {ctaPrimary}
           </OpenButton>
           <a className="btn btn-line" href="https://birrung.com.au/login" target="_blank" rel="noopener noreferrer">
-            Log in
+            {ctaSecondary}
           </a>
         </div>
       </div>
       <ul className="about-points">
-        {points.map((item) => (
+        {items.map((item) => (
           <li key={item.title}>
             <span className="about-icon" aria-hidden="true">
               <AboutIcon name={item.icon} />

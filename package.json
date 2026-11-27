@@ -5,17 +5,27 @@
     "node": ">=20.9.0"
   },
   "scripts": {
-    "dev": "next dev",
+    "dev": "next dev --webpack",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "images:webp": "node scripts/convert-to-webp.mjs",
+    "db:setup-mysql": "node scripts/db-setup-mysql.mjs",
+    "db:bootstrap-mysql": "bash scripts/mysql-bootstrap-local.sh",
+    "db:migrate": "node scripts/db-migrate.mjs",
+    "db:seed": "node scripts/db-seed.mjs"
   },
   "dependencies": {
+    "@fontsource/fraunces": "^5.3.0",
+    "@fontsource/outfit": "^5.3.0",
+    "bcryptjs": "^3.0.3",
     "motion": "^14.6.0",
-    "next": "16.4.3",
+    "mysql2": "^3.24.6",
+    "next": "16.4.6",
     "react": "19.2.0",
     "react-dom": "19.2.0"
   },
   "devDependencies": {
+    "@types/bcryptjs": "^3.0.0",
     "@types/node": "24.9.1",
     "@types/react": "19.2.2",
     "@types/react-dom": "19.2.2",

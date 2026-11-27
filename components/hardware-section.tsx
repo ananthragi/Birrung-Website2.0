@@ -5,16 +5,24 @@ import { Reveal } from "@/components/reveal";
 
 const PeaceScene = dynamic(() => import("@/components/peace-scene").then((mod) => mod.PeaceScene));
 
-export function HardwareSection({ id = "hardware" }: { id?: string }) {
+export function HardwareSection({
+  id = "hardware",
+  eyebrow = "Any screen you own",
+  title = "Hardware agnostic",
+}: {
+  id?: string;
+  eyebrow?: string;
+  title?: string;
+}) {
   return (
     <Reveal as="section" className="section" id={id}>
       <div className="wrap">
         <div className="section-head">
           <div>
             <p className="eyebrow">
-              <i /> Any screen you own
+              <i /> {eyebrow}
             </p>
-            <h2>Hardware agnostic</h2>
+            <h2>{title}</h2>
           </div>
         </div>
         <div className="feature-pair">
@@ -83,7 +91,7 @@ export function HardwareSection({ id = "hardware" }: { id?: string }) {
             </ul>
             <div>
               <p className="tile-kicker">Already have TVs?</p>
-              <h3>Works on any screen.</h3>
+              <h3>Works on any screen</h3>
               <p>
                 Birrung lets you play the content on any smart TV or commercial screens. No need to purchase any specialised
                 hardware. Of course we can provide media players if required and it has its advantages. However, you can use

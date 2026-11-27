@@ -1,9 +1,10 @@
 import type { MetadataRoute } from "next";
-import { posts } from "@/lib/content";
+import { listPublicPosts } from "@/lib/blog";
 import { siteUrl, visibleSolutionPages } from "@/lib/site";
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date("2026-10-24");
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const lastModified = new Date();
+  const posts = await listPublicPosts();
   const pages = [
     "",
     ...visibleSolutionPages.map((page) => page.href),
