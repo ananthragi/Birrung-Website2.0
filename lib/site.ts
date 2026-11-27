@@ -3,7 +3,9 @@ function resolveSiteUrl() {
     process.env.NEXT_PUBLIC_SITE_URL?.trim() ||
     (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "") ||
     "https://birrung.com.au";
-  return /^https?:\/\//i.test(raw) ? raw.replace(/\/$/, "") : `https://${raw.replace(/\/$/, "")}`;
+  return /^https?:\/\//i.test(raw)
+    ? raw.replace(/\/$/, "")
+    : `https://${raw.replace(/\/$/, "")}`;
 }
 
 export const siteUrl = resolveSiteUrl();
@@ -60,7 +62,7 @@ export const solutionPages: SolutionPage[] = [
     slug: "corporate",
     href: "/solution/corporate",
     label: "Corporate offices",
-    show: true,
+    show: false,
   },
   {
     slug: "healthcare",
@@ -78,7 +80,7 @@ export const solutionPages: SolutionPage[] = [
     slug: "gyms",
     href: "/solution/gyms",
     label: "Gyms and fitness",
-    show: true,
+    show: false,
   },
   {
     slug: "worship",
